@@ -1,0 +1,109 @@
+# =============================================================================
+# BuildWise-AI — Git Ignore Configuration
+# =============================================================================
+
+# --- Virtual Environments ---
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# --- Python Bytecode & Cache ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# --- Local Databases & User History (Fresh DB auto-initialized by app) ---
+data/*.db
+data/*.sqlite3
+data/buildwise_projects.db
+data/e2e_test_projects.db
+*.db
+*.sqlite3
+
+# --- Environment Files & Secrets ---
+.env
+.env.local
+.env.*.local
+.streamlit/secrets.toml
+!.env.example
+
+# --- Frontend Node Modules & Production Builds ---
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.vite/
+**/.vite/
+
+# --- Playwright & Test Artifacts ---
+playwright-report/
+**/playwright-report/
+test-results/
+**/test-results/
+frontend/scratch/
+frontend/e2e/screenshots/
+
+# --- Local Development Scratch Files ---
+scratch/
+**/scratch/
+backups/
+archive/legacy_staging/
+archive/legacy_backups/
+archive/legacy_models/
+archive/legacy_root_docs/
+archive/legacy_datasets/
+archive/legacy_scripts/
+candidate_dataset_staging/
+third_dataset_research/original_downloads/
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Operating System & Editor Files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =============================================================================
+# Explicit Whitelist for Production Assets (Never Ignored)
+# =============================================================================
+!data/components.csv
+!data/prices.csv
+!data/benchmarks.csv
+!data/component_market_status.csv
+!data/system_workload_benchmarks.csv
+!data/ml/gpu_specifications_v1.csv
+!data/ml/cpu_benchmark_expansion_v1.csv
+!data/ml/cpu_benchmark_training_v1.csv
+!data/ml/cpu_family_groups.csv
+!data/ml/cpu_feature_enrichment_v1.csv
+!data/ml/cpu_feature_provenance.csv
+!experiments/performance_prediction/data/cpu_training_dataset.csv
+!experiments/performance_prediction/data/gpu_training_dataset.csv
+!experiments/performance_prediction/models/best_cpu_pipeline.joblib
+!experiments/performance_prediction/models/best_gpu_pipeline.joblib
+!experiments/performance_prediction/models/*.json
+!archive/catalog_excluded/
+!archive/catalog_excluded/*.csv
+!archive/catalog_excluded/*.json
+!scripts/
+!scripts/**/*.ps1
+!scripts/**/*.py
+!docs/
+!docs/**/*.md

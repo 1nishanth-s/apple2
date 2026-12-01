@@ -1,0 +1,9 @@
+feature,feature_type,encoded_levels,oof_perm_r2_drop_mean,oof_perm_r2_drop_std,oof_perm_mae_increase,ridge_coef_signed,ridge_coef_magnitude
+cores,numeric,1,0.5663,0.0927,5410.0,2155.0,2155.0
+threads,numeric,1,0.1477,0.0928,1807.0,2185.1,2185.1
+boost_clock_ghz,numeric,1,0.0644,0.0451,1053.7,1812.7,1812.7
+tdp_w,numeric,1,0.025,0.0126,489.6,2431.6,2431.6
+ram_type,categorical (grouped),3,0.0082,0.0164,356.8,,1030.8
+brand,categorical (grouped),2,0.0009,0.0021,33.1,,1167.3
+base_clock_ghz,numeric,1,0.0001,0.0016,-7.5,68.9,68.9
+socket,categorical (grouped),11,0.0,0.0,0.0,,2418.2

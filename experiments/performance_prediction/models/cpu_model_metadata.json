@@ -1,0 +1,112 @@
+{
+  "model_id": "buildwise_cpu_perf_regressor_v1",
+  "device_type": "CPU",
+  "task": "CPU Empirical Benchmark Regression",
+  "target_variable": "cinebench_r23_multi_core_score",
+  "selected_algorithm": "Ridge Regression (alpha=25.0)",
+  "hyperparameters": {
+    "alpha": 25.0,
+    "copy_X": true,
+    "fit_intercept": true,
+    "max_iter": null,
+    "positive": false,
+    "random_state": 42,
+    "solver": "auto",
+    "tol": 0.0001
+  },
+  "features": {
+    "numeric_features": [
+      "cores",
+      "threads",
+      "boost_clock_ghz",
+      "base_clock_ghz",
+      "tdp_w"
+    ],
+    "categorical_features": [
+      "brand",
+      "socket",
+      "ram_type"
+    ],
+    "engineered_features": [
+      "threads_per_core",
+      "cores_x_boost",
+      "threads_x_boost",
+      "log_cores",
+      "is_ddr5_platform",
+      "tdp_per_core"
+    ],
+    "total_features": 8,
+    "total_engineered_features": 14,
+    "feature_list": [
+      "cores",
+      "threads",
+      "boost_clock_ghz",
+      "base_clock_ghz",
+      "tdp_w",
+      "brand",
+      "socket",
+      "ram_type"
+    ]
+  },
+  "dataset": {
+    "source_file": "cpu_training_dataset.csv",
+    "sample_count": 208,
+    "group_column": "group_id",
+    "group_count": 11,
+    "groups": [
+      "amd_am4",
+      "amd_am5",
+      "amd_str4",
+      "amd_str5",
+      "amd_strx4",
+      "amd_swrx8",
+      "intel_lga1151",
+      "intel_lga1200",
+      "intel_lga1700",
+      "intel_lga1851",
+      "intel_lga2066"
+    ],
+    "sha256": "7fa05806bd6cd191cd3378cb156eede7266c464654bcda58f821e8e98eb5e0fd"
+  },
+  "validation_strategy": {
+    "cross_validation": "GroupKFold",
+    "cv_splits": 5,
+    "holdout_method": "GroupShuffleSplit",
+    "holdout_test_size": 0.2,
+    "holdout_random_state": 42
+  },
+  "metrics": {
+    "cv": {
+      "mae_mean": 2870.9784719207737,
+      "mae_std": 1794.0484068438275,
+      "rmse_mean": 3996.7713869716763,
+      "rmse_std": 2571.34951754621,
+      "r2_mean": 0.9212851180303041,
+      "r2_std": 0.05074791986174693
+    },
+    "holdout": {
+      "train_samples": 143,
+      "test_samples": 65,
+      "test_groups": [
+        "amd_am4",
+        "amd_swrx8",
+        "intel_lga1851"
+      ],
+      "mae": 1366.7420084800688,
+      "rmse": 2324.5341803057754,
+      "r2": 0.9709882714667794
+    }
+  },
+  "artifacts": {
+    "pipeline_file": "best_cpu_pipeline.joblib",
+    "pipeline_sha256": "90620358a674e2210741ebae9d0167f2ecbdd45e5b28ce6fc4b81c2a51e10b71",
+    "file_size_bytes": 5770
+  },
+  "environment": {
+    "scikit_learn_version": "1.9.1",
+    "joblib_version": "1.6.0",
+    "pandas_version": "3.0.6",
+    "numpy_version": "2.4.6",
+    "trained_at_utc": "2026-11-28T07:06:40.229085+00:00"
+  }
+}

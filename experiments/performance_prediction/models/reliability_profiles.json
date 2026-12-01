@@ -1,0 +1,255 @@
+{
+  "generated_at_utc": "2026-11-28T07:38:40.750329+00:00",
+  "cpu": {
+    "sample_count": 208,
+    "group_count": 11,
+    "numeric_bounds": {
+      "cores": {
+        "min": 2.0,
+        "p05": 4.0,
+        "median": 8.0,
+        "p95": 29.199999999999818,
+        "max": 96.0,
+        "mean": 11.817307692307692,
+        "std": 11.55308221465126,
+        "missing_count": 0
+      },
+      "threads": {
+        "min": 2.0,
+        "p05": 4.0,
+        "median": 16.0,
+        "p95": 58.399999999999636,
+        "max": 192.0,
+        "mean": 20.846153846153847,
+        "std": 22.63799091082582,
+        "missing_count": 0
+      },
+      "boost_clock_ghz": {
+        "min": 3.1,
+        "p05": 3.7,
+        "median": 4.7,
+        "p95": 5.664999999999997,
+        "max": 6.2,
+        "mean": 4.70985576923077,
+        "std": 0.6046210761821462,
+        "missing_count": 0
+      },
+      "base_clock_ghz": {
+        "min": 2.1,
+        "p05": 2.485,
+        "median": 3.5,
+        "p95": 4.1,
+        "max": 4.4,
+        "mean": 3.353932584269663,
+        "std": 0.5035593490625628,
+        "missing_count": 30
+      },
+      "tdp_w": {
+        "min": 46.0,
+        "p05": 60.0,
+        "median": 91.0,
+        "p95": 280.0,
+        "max": 350.0,
+        "mean": 117.05288461538461,
+        "std": 74.31869025425163,
+        "missing_count": 0
+      }
+    },
+    "categorical_coverage": {
+      "brand": {
+        "Intel": 112,
+        "AMD": 96
+      },
+      "socket": {
+        "AM4": 50,
+        "LGA1700": 44,
+        "AM5": 27,
+        "LGA1200": 27,
+        "LGA1151": 25,
+        "LGA1851": 10,
+        "sTR5": 6,
+        "LGA2066": 6,
+        "sTR4": 5,
+        "sWRX8": 5,
+        "sTRX4": 3
+      },
+      "ram_type": {
+        "DDR4": 121,
+        "DDR5": 63,
+        "DDR4/DDR5": 24
+      }
+    },
+    "error_calibration": {
+      "oof_mae": 2780.9,
+      "oof_median_abs_error": 1379.9,
+      "oof_p80_abs_error": 4589.9,
+      "oof_p90_abs_error": 6758.5,
+      "basis": "Empirically calibrated from GroupKFold out-of-fold validation residuals (not a probability)"
+    },
+    "influential_features": [
+      {
+        "feature": "cores",
+        "feature_type": "numeric",
+        "oof_perm_r2_drop_mean": 0.5663,
+        "ridge_coef_signed": 2155.0
+      },
+      {
+        "feature": "threads",
+        "feature_type": "numeric",
+        "oof_perm_r2_drop_mean": 0.1477,
+        "ridge_coef_signed": 2185.1
+      },
+      {
+        "feature": "boost_clock_ghz",
+        "feature_type": "numeric",
+        "oof_perm_r2_drop_mean": 0.0644,
+        "ridge_coef_signed": 1812.7
+      },
+      {
+        "feature": "tdp_w",
+        "feature_type": "numeric",
+        "oof_perm_r2_drop_mean": 0.025,
+        "ridge_coef_signed": 2431.6
+      },
+      {
+        "feature": "ram_type",
+        "feature_type": "categorical (grouped)",
+        "oof_perm_r2_drop_mean": 0.0082,
+        "ridge_coef_signed": null
+      }
+    ]
+  },
+  "gpu": {
+    "sample_count": 96,
+    "group_count": 38,
+    "numeric_bounds": {
+      "vram_gb": {
+        "min": 2.0,
+        "p05": 4.0,
+        "median": 12.0,
+        "p95": 24.0,
+        "max": 32.0,
+        "mean": 11.78125,
+        "std": 5.440981190538107,
+        "missing_count": 0
+      },
+      "memory_bus_width_bits": {
+        "min": 64.0,
+        "p05": 120.0,
+        "median": 192.0,
+        "p95": 384.0,
+        "max": 512.0,
+        "mean": 206.33333333333334,
+        "std": 85.2185631700742,
+        "missing_count": 0
+      },
+      "memory_bandwidth_gbps": {
+        "min": 112.0,
+        "p05": 140.0,
+        "median": 432.0,
+        "p95": 960.0,
+        "max": 1792.0,
+        "mean": 465.2677083333333,
+        "std": 265.7991915138754,
+        "missing_count": 0
+      },
+      "base_clock_mhz": {
+        "min": 926.0,
+        "p05": 1173.25,
+        "median": 1800.0,
+        "p95": 2410.0,
+        "max": 2670.0,
+        "mean": 1805.8645833333333,
+        "std": 410.4792223677272,
+        "missing_count": 0
+      },
+      "boost_clock_mhz": {
+        "min": 1178.0,
+        "p05": 1482.75,
+        "median": 2505.0,
+        "p95": 2795.0,
+        "max": 3130.0,
+        "mean": 2304.53125,
+        "std": 456.8902656028377,
+        "missing_count": 0
+      },
+      "board_power_w": {
+        "min": 53.0,
+        "p05": 75.0,
+        "median": 207.5,
+        "p95": 372.5,
+        "max": 575.0,
+        "mean": 216.90625,
+        "std": 95.81386320141229,
+        "missing_count": 0
+      }
+    },
+    "categorical_coverage": {
+      "architecture": {
+        "RDNA 3": 23,
+        "Ada Lovelace": 17,
+        "Ampere": 13,
+        "RDNA 2": 12,
+        "Blackwell": 8,
+        "RDNA 4": 5,
+        "Xe-HPG": 4,
+        "Turing": 4,
+        "Polaris": 4,
+        "Xe2-HPG": 2,
+        "Pascal": 2,
+        "Maxwell": 1,
+        "RDNA 1": 1
+      },
+      "chipmaker": {
+        "NVIDIA": 45,
+        "AMD": 45,
+        "Intel": 6
+      },
+      "memory_type": {
+        "GDDR6": 70,
+        "GDDR6X": 11,
+        "GDDR5": 8,
+        "GDDR7": 7
+      }
+    },
+    "error_calibration": {
+      "oof_mae": 1848.0,
+      "oof_median_abs_error": 1531.2,
+      "oof_p80_abs_error": 2599.5,
+      "oof_p90_abs_error": 3687.5,
+      "basis": "Empirically calibrated from GroupKFold out-of-fold validation residuals (not a probability)"
+    },
+    "influential_features": [
+      {
+        "feature": "memory_bandwidth_gbps",
+        "feature_type": "numeric",
+        "oof_perm_r2_drop_mean": 0.5056,
+        "ridge_coef_signed": 4217.3
+      },
+      {
+        "feature": "board_power_w",
+        "feature_type": "numeric",
+        "oof_perm_r2_drop_mean": 0.5015,
+        "ridge_coef_signed": 4344.3
+      },
+      {
+        "feature": "architecture",
+        "feature_type": "categorical (grouped)",
+        "oof_perm_r2_drop_mean": 0.2743,
+        "ridge_coef_signed": null
+      },
+      {
+        "feature": "memory_bus_width_bits",
+        "feature_type": "numeric",
+        "oof_perm_r2_drop_mean": 0.1233,
+        "ridge_coef_signed": -1892.5
+      },
+      {
+        "feature": "boost_clock_mhz",
+        "feature_type": "numeric",
+        "oof_perm_r2_drop_mean": 0.0459,
+        "ridge_coef_signed": -1402.2
+      }
+    ]
+  }
+}
