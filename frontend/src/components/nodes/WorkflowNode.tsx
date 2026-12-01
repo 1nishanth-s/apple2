@@ -1,43 +1,12 @@
 import React, { memo } from 'react';
 import { Handle, Position, NodeProps, Node } from '@xyflow/react';
-import {
-  Brain,
-  CheckCircle2,
-  Circle,
-  Cpu,
-  Fan,
-  HardDrive,
-  LayoutDashboard,
-  MemoryStick,
-  Monitor,
-  Package,
-  ShieldCheck,
-  ShieldAlert,
-  Sparkles,
-  Wallet,
-  Zap,
-} from 'lucide-react';
+import { CheckCircle2, Package, Sparkles } from 'lucide-react';
 import { WorkflowNodeData } from '../../types';
 
 export type WorkflowNodeType = Node<WorkflowNodeData, 'workflowNode'>;
 
-const CATEGORY_ICONS: Record<string, React.ElementType> = {
-  cpu: Cpu,
-  gpu: Monitor,
-  motherboard: LayoutDashboard,
-  ram: MemoryStick,
-  storage: HardDrive,
-  psu: Zap,
-  case: Package,
-  cooler: Fan,
-};
-
 const KIND_ICONS: Record<string, React.ElementType> = {
   requirements: Sparkles,
-  budget: Wallet,
-  ai: Brain,
-  compat: ShieldCheck,
-  analysis: Brain,
   final: CheckCircle2,
   existing: Package,
 };
@@ -46,76 +15,91 @@ export const WorkflowNode: React.FC<NodeProps<WorkflowNodeType>> = memo(({ data,
   const kind = data.kind || 'component';
   const cat = data.category || '';
   const status = data.status || 'pending';
+  const IconComponent = KIND_ICONS[kind];
 
-  const IconComponent =
-    kind === 'component'
-      ? CATEGORY_ICONS[cat] || Circle
-      : KIND_ICONS[kind] || Circle;
+  const isRetained = status === 'reusable' || data.upgrade_role === 'retained';
 
-  // Visual status border & background styles
-  const statusBorderStyles: Record<string, string> = {
-    pending: 'border-canvas-borderAlt bg-canvas-panel',
-    recommended: 'border-indigo-500/60 bg-gradient-to-br from-canvas-panel to-indigo-950/40',
-    selected: 'border-accent bg-gradient-to-br from-canvas-panel to-indigo-950/60',
-    compatible: 'border-status-ok/60 bg-gradient-to-br from-canvas-panel to-emerald-950/30',
-    incompatible: 'border-status-err/60 bg-gradient-to-br from-canvas-panel to-red-950/30',
-    existing: 'border-cyan-500/50 bg-gradient-to-br from-canvas-panel to-cyan-950/30',
-    reusable: 'border-slate-500/50 bg-gradient-to-br from-canvas-panel to-slate-900/40',
-    warning: 'border-status-warn/60 bg-gradient-to-br from-canvas-panel to-amber-950/30',
-    dependency: 'border-amber-500/60 bg-gradient-to-br from-canvas-panel to-amber-950/40',
+  // Desert Modern card borders and subtle paper states
+  const getCardContainerStyle = () => {
+    if (selected) {
+      return 'border-2 border-[#B34230] bg-[#FFFDF8] shadow-selected';
+    }
+    if (kind === 'requirements' || kind === 'existing') {
+      return 'border-2 border-[#B34230] bg-[#FFFDF8] shadow-card';
+    }
+    if (kind === 'final') {
+      return status === 'incompatible' || data.compatStatus === 'incompatible'
+        ? 'border-2 border-[#B34230] bg-[#FFFDF8] shadow-card'
+        : 'border-2 border-[#3F6A4B] bg-[#FFFDF8] shadow-card';
+    }
+    if (status === 'incompatible' || data.compatStatus === 'incompatible') {
+      return 'border-2 border-[#B34230]/80 bg-[#FFF8F6] shadow-card';
+    }
+    if (status === 'warning' || status === 'dependency' || data.compatStatus === 'warning') {
+      return 'border border-[#C49650] bg-[#FFFDF8] shadow-card hover:border-[#B34230]';
+    }
+    if (isRetained) {
+      return 'border border-[#DECDB3] bg-[#F8F1E5] shadow-card hover:border-[#B34230]/70';
+    }
+    if (status === 'compatible') {
+      return 'border border-[#3F6A4B]/55 bg-[#FFFDF8] shadow-card hover:border-[#B34230]';
+    }
+    return 'border border-[#DECDB3] bg-[#FFFDF8] shadow-card hover:border-[#B34230]';
   };
 
   const statusPills: Record<string, { text: string; color: string }> = {
-    pending: { text: 'Pending', color: 'text-slate-400' },
-    recommended: { text: 'Recommended', color: 'text-indigo-300' },
-    selected: { text: 'Active', color: 'text-indigo-200' },
-    compatible: { text: 'Compatible', color: 'text-emerald-300' },
-    incompatible: { text: 'Incompatible', color: 'text-red-300' },
-    existing: { text: 'Installed', color: 'text-cyan-300' },
-    reusable: { text: 'Retained', color: 'text-slate-300' },
-    warning: { text: 'Notice', color: 'text-amber-300' },
-    dependency: { text: 'Required Dependency', color: 'text-amber-300' },
+    pending: { text: 'Pending', color: 'text-[#635D50]' },
+    recommended: { text: 'Recommended', color: 'text-[#B34230]' },
+    selected: { text: 'Active', color: 'text-[#B34230]' },
+    compatible: { text: 'Compatible', color: 'text-[#3F6A4B]' },
+    incompatible: { text: 'Incompatible', color: 'text-[#B34230]' },
+    existing: { text: 'Installed', color: 'text-[#45697A]' },
+    reusable: { text: 'Retained', color: 'text-[#635D50]' },
+    warning: { text: 'Notice', color: 'text-[#9D6122]' },
+    dependency: { text: 'Required Dependency', color: 'text-[#9D6122]' },
   };
 
-  const iconColors: Record<string, string> = {
-    component: 'bg-indigo-500/15 text-indigo-400',
-    requirements: 'bg-cyan-500/15 text-cyan-400',
-    budget: 'bg-amber-500/15 text-amber-400',
-    ai: 'bg-fuchsia-500/15 text-fuchsia-400',
-    compat: status === 'incompatible' ? 'bg-red-500/15 text-red-400' : 'bg-emerald-500/15 text-emerald-400',
-    analysis: 'bg-purple-500/15 text-purple-400',
-    final: 'bg-emerald-500/15 text-emerald-400',
-    existing: 'bg-cyan-500/15 text-cyan-400',
-  };
-
-  // Compatibility badge resolution for component nodes
   const compatBadge = (() => {
     if (kind !== 'component') return null;
     if (data.compatStatus === 'incompatible' || status === 'incompatible') {
       return {
         label: 'Incompatible',
-        className: 'bg-red-500/15 text-red-300 border border-red-500/30',
+        className: 'bg-[#B34230]/12 text-[#B34230] border border-[#B34230]/35',
       };
     }
     if (data.compatStatus === 'warning' || status === 'warning') {
       return {
         label: 'Review Needed',
-        className: 'bg-amber-500/15 text-amber-300 border border-amber-500/30',
+        className: 'bg-[#C49650]/20 text-[#8D521B] border border-[#C49650]/50',
       };
     }
     return {
       label: 'Compatible',
-      className: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30',
+      className: 'bg-[#3F6A4B]/12 text-[#3F6A4B] border border-[#3F6A4B]/30',
     };
   })();
 
+  const upgradeRoleText =
+    data.upgrade_role === 'primary'
+      ? 'Primary Upgrade'
+      : data.upgrade_role === 'dependency'
+      ? 'Required Dependency'
+      : data.upgrade_role === 'unresolved'
+      ? 'Unresolved'
+      : 'Retained';
+
+  const upgradeRoleClass =
+    data.upgrade_role === 'primary'
+      ? 'bg-[#B34230] text-[#FFFDF8] border-[#B34230]'
+      : data.upgrade_role === 'dependency'
+      ? 'bg-[#2B2923] text-[#FFFDF8] border-[#2B2923]'
+      : data.upgrade_role === 'unresolved'
+      ? 'bg-[#B34230]/15 text-[#B34230] border-[#B34230]/40'
+      : 'bg-[#E6D5B8] text-[#635D50] border-[#DECDB3]';
+
   return (
     <div
-      className={`relative w-[290px] rounded-2xl border ${
-        statusBorderStyles[status] || statusBorderStyles.pending
-      } shadow-xl backdrop-blur-md transition-all hover:scale-[1.02] cursor-pointer ${
-        selected ? 'ring-2 ring-accent shadow-indigo-500/30' : ''
-      }`}
+      className={`relative w-[328px] rounded-xl transition-all duration-150 cursor-pointer ${getCardContainerStyle()}`}
     >
       {/* Target Handles */}
       <Handle
@@ -124,11 +108,11 @@ export const WorkflowNode: React.FC<NodeProps<WorkflowNodeType>> = memo(({ data,
         id="target-left"
         style={{
           top: '50%',
-          background: '#1e293b',
-          borderColor: '#64748b',
+          background: '#B34230',
+          borderColor: '#FFFDF8',
           borderWidth: 2,
-          width: 9,
-          height: 9,
+          width: 11,
+          height: 11,
         }}
       />
       <Handle
@@ -137,70 +121,75 @@ export const WorkflowNode: React.FC<NodeProps<WorkflowNodeType>> = memo(({ data,
         id="target-top"
         style={{
           left: '50%',
-          background: '#1e293b',
-          borderColor: '#64748b',
+          background: '#B34230',
+          borderColor: '#FFFDF8',
           borderWidth: 2,
-          width: 9,
-          height: 9,
+          width: 11,
+          height: 11,
         }}
       />
 
-      <div className="p-3.5">
-        <div className="flex items-start gap-3">
-          <div
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-inner ${
-              iconColors[kind] || 'bg-slate-800 text-slate-300'
-            }`}
-          >
-            <IconComponent size={20} />
-          </div>
+      <div className="px-4 py-3">
+        <div className="flex items-start gap-2.5">
+          {/* Icons shown ONLY on structural summary cards (never inside component cards) */}
+          {kind !== 'component' && IconComponent && (
+            <div
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
+                kind === 'final'
+                  ? 'bg-[#3F6A4B]/12 text-[#3F6A4B] border-[#3F6A4B]/25'
+                  : 'bg-[#B34230]/12 text-[#B34230] border-[#B34230]/25'
+              }`}
+            >
+              <IconComponent size={16} />
+            </div>
+          )}
 
           <div className="flex-1 min-w-0">
-            <div className="flex items-center justify-between gap-1">
-              <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-semibold truncate">
-                {kind === 'component' ? cat : kind}
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="text-[10px] uppercase font-mono tracking-[0.11em] text-[#B34230] font-bold truncate">
+                {kind === 'component'
+                  ? cat
+                  : kind === 'requirements'
+                  ? 'Build Request'
+                  : kind === 'existing'
+                  ? 'Existing PC'
+                  : kind === 'final'
+                  ? 'Final Summary'
+                  : kind}
               </span>
               <div className="flex items-center gap-1.5 shrink-0">
                 {compatBadge && (
-                  <span className={`text-[9px] font-semibold px-1.5 py-0.2 rounded ${compatBadge.className}`}>
+                  <span
+                    className={`text-[9.5px] font-semibold px-2 py-0.5 rounded-full ${compatBadge.className}`}
+                  >
                     {compatBadge.label}
                   </span>
                 )}
-                <span className={`text-[10px] font-medium flex items-center gap-1 ${statusPills[status]?.color || 'text-slate-400'}`}>
+                <span
+                  className={`text-[10px] font-semibold flex items-center gap-1 ${
+                    statusPills[status]?.color || 'text-[#635D50]'
+                  }`}
+                >
                   ● {statusPills[status]?.text || status}
                 </span>
               </div>
             </div>
 
-            <div className="mt-1 text-xs font-bold text-slate-100 truncate" title={data.label}>
+            <div className="mt-1 text-[13.5px] font-bold text-[#2B2923] truncate" title={data.label}>
               {data.label}
             </div>
 
             {data.subtitle && (
-              <div className="text-[11px] text-slate-400 truncate">{data.subtitle}</div>
+              <div className="text-[11px] text-[#635D50] truncate">{data.subtitle}</div>
             )}
 
             {/* Component Upgrade Role Pill */}
             {data.upgrade_role && (
-              <div className="mt-1 flex items-center gap-1">
+              <div className="mt-1.5 flex items-center gap-1">
                 <span
-                  className={`text-[9px] font-semibold px-1.5 py-0.2 rounded border ${
-                    data.upgrade_role === 'primary'
-                      ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
-                      : data.upgrade_role === 'dependency'
-                      ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-                      : data.upgrade_role === 'unresolved'
-                      ? 'bg-red-500/15 text-red-300 border-red-500/30'
-                      : 'bg-slate-700/30 text-slate-400 border-slate-600/30'
-                  }`}
+                  className={`text-[9.5px] font-mono font-semibold px-2 py-0.5 rounded border uppercase tracking-wider ${upgradeRoleClass}`}
                 >
-                  {data.upgrade_role === 'primary'
-                    ? 'Primary Upgrade'
-                    : data.upgrade_role === 'dependency'
-                    ? 'Required Dependency'
-                    : data.upgrade_role === 'unresolved'
-                    ? 'Unresolved'
-                    : 'Retained'}
+                  {upgradeRoleText}
                 </span>
               </div>
             )}
@@ -209,20 +198,22 @@ export const WorkflowNode: React.FC<NodeProps<WorkflowNodeType>> = memo(({ data,
 
         {/* Non-component brief description only (Requirements, Final, Existing) */}
         {kind !== 'component' && data.description && (
-          <div className="mt-2 text-[11px] text-slate-400 leading-snug line-clamp-2">
+          <div className="mt-2 text-[11px] text-[#635D50] leading-snug line-clamp-2">
             {data.description}
           </div>
         )}
 
-        {/* Specs highlights */}
+        {/* Compact Specs Grid */}
         {data.specs && Object.keys(data.specs).length > 0 && (
-          <div className="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1 bg-canvas-panelAlt/80 rounded-lg p-2 border border-canvas-border/60">
+          <div className="mt-2.5 grid grid-cols-2 gap-x-2.5 gap-y-1 bg-[#F8F1E5] rounded-lg px-2.5 py-2 border border-[#DECDB3]">
             {Object.entries(data.specs)
               .slice(0, 4)
               .map(([key, val]) => (
-                <div key={key} className="text-[10px] flex items-center justify-between">
-                  <span className="text-slate-500 truncate capitalize">{key.replace(/_/g, ' ')}</span>
-                  <span className="text-slate-300 font-mono font-medium truncate ml-1">
+                <div key={key} className="text-[10px] flex items-center justify-between gap-1">
+                  <span className="text-[#635D50] truncate capitalize">
+                    {key.replace(/_/g, ' ')}
+                  </span>
+                  <span className="text-[#2B2923] font-mono font-semibold truncate ml-1">
                     {String(val)}
                   </span>
                 </div>
@@ -230,27 +221,36 @@ export const WorkflowNode: React.FC<NodeProps<WorkflowNodeType>> = memo(({ data,
           </div>
         )}
 
-        {/* ML Performance Estimate Badge for CPU or GPU */}
-        {data.mlPrediction && data.mlPrediction.status === 'success' && data.mlPrediction.score && (
-          <div className="mt-2.5 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-indigo-950/70 border border-indigo-500/30 text-[10px]">
-            <span className="text-indigo-300 flex items-center gap-1 font-medium">
-              <Sparkles size={11} className="text-indigo-400" />
-              {cat === 'cpu' ? 'Cinebench R23' : cat === 'gpu' ? 'Time Spy Graphics' : 'ML Estimate'}
-            </span>
-            <span className="font-mono font-bold text-indigo-200">
-              {Math.round(data.mlPrediction.score).toLocaleString()} pts
-            </span>
-          </div>
-        )}
+        {/* ML Performance Estimate Badge (icon-free inside component cards) */}
+        {data.mlPrediction &&
+          data.mlPrediction.status === 'success' &&
+          data.mlPrediction.score && (
+            <div className="mt-2 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#F4EBDD] border border-[#DECDB3] text-[10.5px]">
+              <span className="text-[#635D50] font-medium">
+                {cat === 'cpu'
+                  ? 'Cinebench R23'
+                  : cat === 'gpu'
+                  ? 'Time Spy Graphics'
+                  : 'ML Estimate'}
+              </span>
+              <span className="font-mono font-bold text-[#B34230]">
+                {Math.round(data.mlPrediction.score).toLocaleString()} pts
+              </span>
+            </div>
+          )}
 
         {/* Formatted INR Price Row */}
         {typeof data.price === 'number' && (
-          <div className="mt-2.5 pt-2 border-t border-canvas-border flex items-center justify-between">
-            <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400">
-              {status === 'reusable' || data.upgrade_role === 'retained' ? 'Retained Cost' : 'Price'}
+          <div className="mt-2.5 pt-2 border-t border-[#DECDB3] flex items-center justify-between">
+            <span className="text-[10px] uppercase font-mono font-semibold tracking-wider text-[#635D50]">
+              {isRetained ? 'Retained Cost' : 'Price'}
             </span>
-            <span className="text-xs font-bold font-mono text-emerald-400">
-              {status === 'reusable' || data.upgrade_role === 'retained' ? '₹0 (Kept)' : `₹${data.price.toLocaleString()}`}
+            <span
+              className={`text-xs font-bold font-mono ${
+                isRetained ? 'text-[#3F6A4B]' : 'text-[#2B2923]'
+              }`}
+            >
+              {isRetained ? '₹0 (Kept)' : `₹${data.price.toLocaleString()}`}
             </span>
           </div>
         )}
@@ -263,11 +263,11 @@ export const WorkflowNode: React.FC<NodeProps<WorkflowNodeType>> = memo(({ data,
         id="source-right"
         style={{
           top: '50%',
-          background: '#1e293b',
-          borderColor: '#64748b',
+          background: '#B34230',
+          borderColor: '#FFFDF8',
           borderWidth: 2,
-          width: 9,
-          height: 9,
+          width: 11,
+          height: 11,
         }}
       />
       <Handle
@@ -276,11 +276,11 @@ export const WorkflowNode: React.FC<NodeProps<WorkflowNodeType>> = memo(({ data,
         id="source-bottom"
         style={{
           left: '50%',
-          background: '#1e293b',
-          borderColor: '#64748b',
+          background: '#B34230',
+          borderColor: '#FFFDF8',
           borderWidth: 2,
-          width: 9,
-          height: 9,
+          width: 11,
+          height: 11,
         }}
       />
     </div>

@@ -1,6 +1,6 @@
-# BuildWise-AI — Project File Map (Version 1.0)
+# BuildMate — Project File Map (Version 1.0)
 
-Quick navigation guide for the `new_apple` Version 1.0 repository layout.
+Quick navigation guide for the `apple2` (`BuildMate`) Version 1.0 repository layout.
 
 ---
 
@@ -31,7 +31,7 @@ Quick navigation guide for the `new_apple` Version 1.0 repository layout.
 | [src/compatibility.py](../src/compatibility.py) | Deterministic 3-state hardware compatibility engine (`compatible`, `incompatible`, `unknown`) across sockets, DDR types, GPU length, cooler clearance, and PSU wattage |
 | [src/performance_service.py](../src/performance_service.py) | Application wrapper bridging `src/` API/recommender calls to ML inference |
 | [src/validator.py](../src/validator.py) | Dataset schema, non-negative finite INR pricing, date format, and referential integrity checker |
-| [src/storage/db.py](../src/storage/db.py) | Auto-initializing SQLite storage (`data/buildwise_projects.db`) for saved projects and recommendation history |
+| [src/storage/db.py](../src/storage/db.py) | Auto-initializing SQLite storage (`data/buildmate_projects.db`) for saved projects and recommendation history |
 | [src/export/pdf_exporter.py](../src/export/pdf_exporter.py) | ReportLab multi-section PDF report generator for Build and Upgrade configurations |
 | [src/export/csv_exporter.py](../src/export/csv_exporter.py) | Excel-compatible UTF-8-SIG CSV bill-of-materials and ML score exporter |
 
@@ -46,7 +46,7 @@ Quick navigation guide for the `new_apple` Version 1.0 repository layout.
 | [frontend/src/pages/Dashboard.tsx](../frontend/src/pages/Dashboard.tsx) | Landing dashboard showing **Total Components** (`1,072`), ML model statuses, and recent projects |
 | [frontend/src/pages/BuildDetails.tsx](../frontend/src/pages/BuildDetails.tsx) | 2-input Build Mode configuration form (`Primary Usage` and `Total Budget`) |
 | [frontend/src/pages/UpgradeDetails.tsx](../frontend/src/pages/UpgradeDetails.tsx) | Upgrade Mode form for existing PC parts, goal, and upgrade budget |
-| [frontend/src/pages/WorkflowCanvas.tsx](../frontend/src/pages/WorkflowCanvas.tsx) | Interactive horizontal `@xyflow/react` architecture canvas & live budget tracker |
+| [frontend/src/pages/WorkflowCanvas.tsx](../frontend/src/pages/WorkflowCanvas.tsx) | Interactive vertical spine `@xyflow/react` workflow canvas & live budget tracker |
 | [frontend/src/components/panels/PropertiesPanel.tsx](../frontend/src/components/panels/PropertiesPanel.tsx) | Node inspector showing hardware specs, Indian retailer prices, ML predictions, and replacement selector |
 | [frontend/src/components/nodes/WorkflowNode.tsx](../frontend/src/components/nodes/WorkflowNode.tsx) | Custom React Flow node card displaying role badges (`PRIMARY UPGRADE`, `REQUIRED DEPENDENCY`, `RETAINED`) |
 | [frontend/src/pages/MyBuilds.tsx](../frontend/src/pages/MyBuilds.tsx), [MyUpgrades.tsx](../frontend/src/pages/MyUpgrades.tsx), [History.tsx](../frontend/src/pages/History.tsx), [Settings.tsx](../frontend/src/pages/Settings.tsx) | Saved build/upgrade library views, recommendation history, and system diagnostics |

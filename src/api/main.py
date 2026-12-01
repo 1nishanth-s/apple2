@@ -38,11 +38,11 @@ from src.storage.db import (
     save_project,
 )
 
-logger = logging.getLogger("buildwise_api")
+logger = logging.getLogger("buildmate_api")
 
 # Initialize FastAPI application
 app = FastAPI(
-    title="BuildWise-AI API",
+    title="BuildMate API",
     description="Interactive AI-Powered PC Recommendation Platform API",
     version="1.0.0",
 )
@@ -61,7 +61,7 @@ app.add_middleware(
 def on_startup():
     init_db()
     CatalogService.get_instance()
-    logger.info("BuildWise-AI API started and catalog initialized.")
+    logger.info("BuildMate API started and catalog initialized.")
 
 
 # =============================================================================
@@ -106,7 +106,7 @@ def health_check():
     perf_svc = get_performance_service()
     return {
         "status": "ok",
-        "app": "BuildWise-AI",
+        "app": "BuildMate",
         "version": "1.0.0",
         "models": {
             "cpu_model_available": perf_svc.is_cpu_model_available(),

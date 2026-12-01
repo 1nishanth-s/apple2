@@ -55,7 +55,7 @@ test.describe('PDF and CSV Export End-to-End Tests', () => {
     expect(hasUtf8Bom(csvBuffer)).toBe(true);
 
     const csvText = csvBuffer.toString('utf-8');
-    expect(csvText).toContain('# BuildWise-AI PC Build Recommendation Specification');
+    expect(csvText).toContain('# BuildMate PC Build Recommendation Specification');
     expect(csvText).toContain('Category,Brand,Model,Component Full Name');
     expect(csvText).toContain('Price (INR)');
     expect(csvText).toContain('Empirical Benchmark Score');
@@ -105,7 +105,7 @@ test.describe('PDF and CSV Export End-to-End Tests', () => {
     expect(hasUtf8Bom(csvBuffer)).toBe(true);
 
     const csvText = csvBuffer.toString('utf-8');
-    expect(csvText).toContain('# BuildWise-AI PC Upgrade Recommendation Report');
+    expect(csvText).toContain('# BuildMate PC Upgrade Recommendation Report');
     expect(csvText).toContain('Action');
     expect(csvText).toContain('Existing Component');
     expect(csvText).toContain('Recommended Component');

@@ -160,7 +160,7 @@ class TestExportReports(unittest.TestCase):
     def test_generate_build_csv(self):
         csv_text = generate_build_csv(self.build_project)
         self.assertIsInstance(csv_text, str)
-        self.assertIn("# BuildWise-AI PC Build Recommendation Specification", csv_text)
+        self.assertIn("# BuildMate PC Build Recommendation Specification", csv_text)
         self.assertIn("Project ID,p_test_export_build_01", csv_text)
         self.assertIn("Gaming", csv_text)
         self.assertIn("Intel Core i7-14700K", csv_text)
@@ -174,7 +174,7 @@ class TestExportReports(unittest.TestCase):
     def test_generate_upgrade_csv(self):
         csv_text = generate_upgrade_csv(self.upgrade_project)
         self.assertIsInstance(csv_text, str)
-        self.assertIn("# BuildWise-AI PC Upgrade Recommendation Report", csv_text)
+        self.assertIn("# BuildMate PC Upgrade Recommendation Report", csv_text)
         self.assertIn("Better Gaming Performance", csv_text)
         self.assertIn("AMD Ryzen 5 3600", csv_text)
         self.assertIn("ASUS RTX 4060 Ti 8GB", csv_text)

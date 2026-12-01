@@ -1,6 +1,6 @@
-# BuildWise-AI — Windows Installation & Setup Guide (v1.0)
+# BuildMate — Windows Installation & Setup Guide (v1.0)
 
-This guide provides step-by-step instructions for cloning, installing, validating, and running BuildWise-AI on a fresh Windows 10 or Windows 11 laptop. No existing SQLite database, API key, `.env` secret, `.venv`, or `node_modules` directory is required.
+This guide provides step-by-step instructions for cloning, installing, validating, and running BuildMate on a fresh Windows 10 or Windows 11 laptop. No existing SQLite database, API key, `.env` secret, `.venv`, or `node_modules` directory is required.
 
 ---
 
@@ -30,8 +30,8 @@ git --version
 ## 2. Clone the Repository
 
 ```powershell
-git clone https://github.com/1nishanth-s/new_apple.git
-cd new_apple
+git clone https://github.com/1nishanth-s/apple2.git
+cd apple2
 ```
 
 *(If running from a subfolder repo root, run all commands inside the directory containing `requirements.txt`, `src/`, and `frontend/`).*
@@ -114,7 +114,7 @@ Or:
 - **Streamlit URL:** `http://localhost:8501/`
 
 ### SQLite Database Initialization
-On first startup, `src/api/main.py` runs `init_db()` automatically and creates `data/buildwise_projects.db` with `projects` and `history` tables. No manual database migration or seed command is needed.
+On first startup, `src/api/main.py` runs `init_db()` automatically and creates `data/buildmate_projects.db` with `projects` and `history` tables. No manual database migration or seed command is needed.
 
 ---
 

@@ -285,7 +285,7 @@ def generate_build_csv(project: Dict[str, Any]) -> str:
     summary = project.get("summary") or project.get("recommendationSnapshot", {}).get("summary") or {}
     inputs = project.get("inputs") or {}
     proj_id = project.get("id", "N/A")
-    proj_name = project.get("name", "BuildWise-AI PC Build")
+    proj_name = project.get("name", "BuildMate PC Build")
     usage = inputs.get("usage", "General Computing")
     target_budget = summary.get("budget", inputs.get("budget", 0))
     total_cost = summary.get("total", 0)
@@ -295,7 +295,7 @@ def generate_build_csv(project: Dict[str, Any]) -> str:
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
     # Header Metadata Block
-    writer.writerow(["# BuildWise-AI PC Build Recommendation Specification"])
+    writer.writerow(["# BuildMate PC Build Recommendation Specification"])
     writer.writerow(["Project ID", proj_id])
     writer.writerow(["Project Name", proj_name])
     writer.writerow(["Mode", "Build Recommendation"])
@@ -453,7 +453,7 @@ def generate_upgrade_csv(project: Dict[str, Any]) -> str:
     summary = project.get("summary") or project.get("recommendationSnapshot", {}).get("summary") or {}
     inputs = project.get("inputs") or {}
     proj_id = project.get("id", "N/A")
-    proj_name = project.get("name", "BuildWise-AI PC Upgrade")
+    proj_name = project.get("name", "BuildMate PC Upgrade")
     goal = inputs.get("goal", summary.get("goal", "Upgrade Performance"))
     target_budget = summary.get("budget", inputs.get("budget", 0))
     total_cost = summary.get("total", 0)
@@ -471,7 +471,7 @@ def generate_upgrade_csv(project: Dict[str, Any]) -> str:
     unresolved_cats = upgrade_info.get("unresolved", [])
 
     # Header Metadata Block
-    writer.writerow(["# BuildWise-AI PC Upgrade Recommendation Report"])
+    writer.writerow(["# BuildMate PC Upgrade Recommendation Report"])
     writer.writerow(["Project ID", proj_id])
     writer.writerow(["Project Name", proj_name])
     writer.writerow(["Mode", "Upgrade Recommendation"])

@@ -84,41 +84,41 @@ export const UpgradeDetails: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto p-8 grid-bg">
+    <div className="flex-1 overflow-y-auto p-8 desert-canvas-surface">
       <div className="max-w-3xl mx-auto space-y-6 animate-fadeIn">
         <button
           onClick={() => navigate('/')}
-          className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#635D50] hover:text-[#B34230] bg-[#FFFDF8]/90 px-3 py-1.5 rounded-lg border border-[#DECDB3] transition"
         >
           <ArrowLeft size={14} /> Back to Dashboard
         </button>
 
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono mb-3">
+        <div className="rounded-2xl border border-[#DECDB3] bg-[#FFFDF8]/95 p-6 shadow-card">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B34230]/12 border border-[#B34230]/25 text-[#B34230] text-xs font-mono font-semibold mb-3">
             <RefreshCw size={13} /> Upgrade Mode
           </div>
-          <h1 className="text-3xl font-bold text-slate-100">Upgrade your existing PC</h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <h1 className="text-3xl font-display font-bold text-[#2B2923]">Upgrade your existing PC</h1>
+          <p className="mt-1 text-sm text-[#635D50]">
             Tell us about your current configuration and upgrade budget. We'll identify system
             bottlenecks, preserve reusable hardware, and recommend compatible upgrades.
           </p>
         </div>
 
         {error && (
-          <div className="p-4 rounded-xl border border-red-500/30 bg-red-950/30 text-red-300 text-xs flex items-center gap-2">
-            <AlertCircle size={16} className="shrink-0 text-red-400" />
+          <div className="p-4 rounded-xl border border-[#B34230]/40 bg-[#FDF3F1] text-[#B34230] text-xs flex items-center gap-2">
+            <AlertCircle size={16} className="shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Section A: Existing Hardware */}
-          <div className="rounded-2xl border border-canvas-border bg-canvas-panel p-6 space-y-4">
+          <div className="rounded-2xl border border-[#DECDB3] bg-[#FFFDF8] p-6 space-y-4 shadow-card">
             <div>
-              <h2 className="text-sm font-bold text-slate-200 flex items-center gap-2">
-                <Box size={16} className="text-cyan-400" /> Current PC Hardware Configuration
+              <h2 className="text-sm font-bold text-[#2B2923] flex items-center gap-2">
+                <Box size={16} className="text-[#B34230]" /> Current PC Hardware Configuration
               </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[#635D50] mt-0.5">
                 Enter your existing components. We'll verify socket compatibility and PSU capacity.
               </p>
             </div>
@@ -128,10 +128,10 @@ export const UpgradeDetails: React.FC = () => {
                 const Icon = field.icon;
                 return (
                   <div key={field.key} className="space-y-1">
-                    <label className="text-xs font-medium text-slate-400 flex items-center gap-1.5">
-                      <Icon size={12} className="text-slate-500" />
+                    <label className="text-xs font-semibold text-[#2B2923] flex items-center gap-1.5">
+                      <Icon size={12} className="text-[#B34230]" />
                       {field.label}
-                      {field.optional && <span className="text-slate-600 font-normal">(optional)</span>}
+                      {field.optional && <span className="text-[#8A8374] font-normal">(optional)</span>}
                     </label>
                     <input
                       type="text"
@@ -140,7 +140,7 @@ export const UpgradeDetails: React.FC = () => {
                         setExisting({ ...existing, [field.key]: e.target.value })
                       }
                       placeholder={field.placeholder}
-                      className="w-full px-3 py-2 rounded-xl bg-canvas-panelAlt border border-canvas-border focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 text-xs text-slate-200 placeholder-slate-600"
+                      className="w-full px-3 py-2 rounded-xl bg-[#F8F1E5] border border-[#DECDB3] focus:border-[#B34230] focus:outline-none focus:ring-2 focus:ring-[#B34230]/20 text-xs text-[#2B2923] placeholder-[#8A8374]"
                     />
                   </div>
                 );
@@ -149,10 +149,10 @@ export const UpgradeDetails: React.FC = () => {
           </div>
 
           {/* Section B: Upgrade Goal */}
-          <div className="rounded-2xl border border-canvas-border bg-canvas-panel p-6 space-y-4">
+          <div className="rounded-2xl border border-[#DECDB3] bg-[#FFFDF8] p-6 space-y-4 shadow-card">
             <div>
-              <label className="text-sm font-bold text-slate-200">Upgrade Goal</label>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <label className="text-sm font-bold text-[#2B2923]">Upgrade Goal</label>
+              <p className="text-xs text-[#635D50] mt-0.5">
                 What is your main priority for this upgrade?
               </p>
             </div>
@@ -168,26 +168,24 @@ export const UpgradeDetails: React.FC = () => {
                     onClick={() => setGoal(opt.id)}
                     className={`p-3 rounded-xl border text-left transition flex items-start gap-3 ${
                       isSelected
-                        ? 'border-cyan-500 bg-cyan-950/30 ring-1 ring-cyan-500 shadow-lg shadow-cyan-500/10'
-                        : 'border-canvas-border bg-canvas-panelAlt hover:border-canvas-borderAlt'
+                        ? 'border-2 border-[#B34230] bg-[#FDF6F3] shadow-sm'
+                        : 'border-[#DECDB3] bg-[#F8F1E5] hover:border-[#B34230]/60'
                     }`}
                   >
                     <div
                       className={`h-8 w-8 rounded-lg flex items-center justify-center shrink-0 ${
-                        isSelected ? 'bg-cyan-500 text-slate-900' : 'bg-slate-800 text-slate-400'
+                        isSelected
+                          ? 'bg-[#B34230] text-[#FFFDF8]'
+                          : 'bg-[#FFFDF8] text-[#635D50] border border-[#DECDB3]'
                       }`}
                     >
                       <Icon size={16} />
                     </div>
                     <div className="min-w-0">
-                      <div
-                        className={`text-xs font-bold ${
-                          isSelected ? 'text-slate-100' : 'text-slate-300'
-                        }`}
-                      >
+                      <div className="text-xs font-bold text-[#2B2923]">
                         {opt.label}
                       </div>
-                      <div className="text-[10px] text-slate-500 mt-0.5">{opt.desc}</div>
+                      <div className="text-[10px] text-[#635D50] mt-0.5">{opt.desc}</div>
                     </div>
                   </button>
                 );
@@ -196,18 +194,18 @@ export const UpgradeDetails: React.FC = () => {
           </div>
 
           {/* Section C: Upgrade Budget */}
-          <div className="rounded-2xl border border-canvas-border bg-canvas-panel p-6 space-y-4">
+          <div className="rounded-2xl border border-[#DECDB3] bg-[#FFFDF8] p-6 space-y-4 shadow-card">
             <div>
-              <label htmlFor="upgrade-budget" className="text-sm font-bold text-slate-200">
+              <label htmlFor="upgrade-budget" className="text-sm font-bold text-[#2B2923]">
                 Upgrade Budget (INR)
               </label>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[#635D50] mt-0.5">
                 Maximum funds to allocate strictly for new replacement components.
               </p>
             </div>
 
             <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg font-bold font-mono text-slate-400">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg font-bold font-mono text-[#635D50]">
                 ₹
               </span>
               <input
@@ -219,7 +217,7 @@ export const UpgradeDetails: React.FC = () => {
                   setBudget(cleaned);
                 }}
                 placeholder="35,000"
-                className="w-full pl-9 pr-4 py-3 rounded-xl bg-canvas-panelAlt border border-canvas-border focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 text-base font-bold font-mono text-slate-100"
+                className="w-full pl-9 pr-4 py-3 rounded-xl bg-[#F8F1E5] border border-[#DECDB3] focus:border-[#B34230] focus:outline-none focus:ring-2 focus:ring-[#B34230]/20 text-base font-bold font-mono text-[#2B2923]"
               />
             </div>
 
@@ -229,7 +227,7 @@ export const UpgradeDetails: React.FC = () => {
                   key={preset}
                   type="button"
                   onClick={() => setBudget(preset.toString())}
-                  className="px-2.5 py-1 rounded-lg bg-canvas-panelAlt border border-canvas-border hover:border-canvas-borderAlt text-[11px] font-mono text-slate-400 hover:text-slate-200 transition"
+                  className="px-2.5 py-1 rounded-lg bg-[#F8F1E5] border border-[#DECDB3] hover:border-[#B34230] text-[11px] font-mono text-[#635D50] hover:text-[#2B2923] transition"
                 >
                   ₹{preset.toLocaleString()}
                 </button>
@@ -241,7 +239,7 @@ export const UpgradeDetails: React.FC = () => {
           <button
             type="submit"
             disabled={!canSubmit}
-            className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-xl shadow-cyan-500/20 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full py-4 rounded-xl bg-[#B34230] hover:bg-[#963425] text-[#FFFDF8] font-bold text-sm shadow-card transition-all hover:scale-[1.005] active:scale-[0.995] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {loading ? (
               <>

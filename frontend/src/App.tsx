@@ -15,12 +15,12 @@ import { Settings } from './pages/Settings';
 export const App: React.FC = () => {
   return (
     <Router>
-      <div className="flex flex-col h-screen w-screen bg-canvas-bg overflow-hidden text-slate-100">
+      <div className="flex flex-col h-screen w-screen bg-[#F4EBDD] overflow-hidden text-[#2B2923]">
         <Navbar />
         <div className="flex flex-1 overflow-hidden">
           <Sidebar />
           <div className="flex-1 flex flex-col overflow-hidden min-w-0">
-            <main className="flex-1 flex overflow-hidden">
+            <main className="flex-1 flex overflow-hidden min-w-0">
               <Routes>
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/build" element={<BuildDetails />} />

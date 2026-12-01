@@ -50,7 +50,7 @@ export default defineConfig({
     reuseExistingServer: false,
     cwd: rootDir,
     env: {
-      BUILDWISE_DB_PATH: testDbPath,
+      BUILDMATE_DB_PATH: testDbPath,
     },
     timeout: 45000,
   },

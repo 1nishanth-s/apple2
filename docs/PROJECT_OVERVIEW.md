@@ -1,9 +1,9 @@
-# BuildWise-AI — Project Overview
+# BuildMate — Project Overview
 
 **Version:** 1.0  
 **Target Market:** Indian Desktop PC Hardware Market (INR pricing & verified Indian retail listings)
 
-BuildWise-AI is a full-stack PC build recommendation and upgrade intelligence platform combining deterministic hardware compatibility validation, curated Indian retail pricing, lifecycle/market-eligibility enforcement, and supervised Machine Learning benchmark prediction.
+BuildMate is a full-stack PC build recommendation and upgrade intelligence platform combining deterministic hardware compatibility validation, curated Indian retail pricing, lifecycle/market-eligibility enforcement, and supervised Machine Learning benchmark prediction.
 
 ## Core Capabilities
 
@@ -20,7 +20,7 @@ BuildWise-AI is a full-stack PC build recommendation and upgrade intelligence pl
    - **GPU Model:** `Ridge Regression (alpha=0.1)` predicting 3DMark Time Spy Graphics points.
    - Outputs explicit dataset-coverage classifications (`SUPPORTED`, `LIMITED EVIDENCE`, `OUTSIDE TRAINING RANGE`, `UNSUPPORTED`), empirically calibrated OOF error bands, and top spec drivers without fabricating missing specs or overriding deterministic compatibility.
 4. **Interactive React Flow Canvas & Exports:**
-   - Left-to-right node-edge architecture graph (`WorkflowCanvas.tsx`), hardware/ML inspector (`PropertiesPanel.tsx`), dynamic component replacement (`/api/workflow/{project_id}/replace-component`, blocking `DISCONTINUED` swaps), automatic SQLite project/history persistence (`data/buildwise_projects.db`), and downloadable PDF / Excel-compatible UTF-8-SIG CSV reports.
+   - Desert Modern vertical spine node-edge workflow graph (`WorkflowCanvas.tsx`), hardware/ML inspector (`PropertiesPanel.tsx`), dynamic component replacement (`/api/workflow/{project_id}/replace-component`, blocking `DISCONTINUED` swaps), automatic SQLite project/history persistence (`data/buildmate_projects.db`), and downloadable PDF / Excel-compatible UTF-8-SIG CSV reports.
    - Preserved standalone Streamlit analytics dashboard (`app.py`).
 
 ## Documentation Index

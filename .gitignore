@@ -1,5 +1,5 @@
 # =============================================================================
-# BuildWise-AI — Git Ignore Configuration
+# BuildMate — Git Ignore Configuration
 # =============================================================================
 
 # --- Virtual Environments ---
@@ -23,6 +23,7 @@ htmlcov/
 # --- Local Databases & User History (Fresh DB auto-initialized by app) ---
 data/*.db
 data/*.sqlite3
+data/buildmate_projects.db
 data/buildwise_projects.db
 data/e2e_test_projects.db
 *.db

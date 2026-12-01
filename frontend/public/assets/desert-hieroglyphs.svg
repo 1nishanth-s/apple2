@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <!-- Small carved Egyptian hieroglyph grid inspired by authentic temple reliefs -->
+  <g fill="#B69460" stroke="#B69460" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.14">
+
+    <!-- Row 1 (y ~ 12..34) -->
+    <!-- Falcon / Horus Bird (16,14) -->
+    <g transform="translate(14, 12)">
+      <path d="M12 4 C14 2, 18 3, 18 6 L21 7 L18 8 C17 13, 14 18, 7 22 L3 24 L8 16 C7 11, 9 6, 12 4 Z" stroke="none" />
+      <line x1="12" y1="19" x2="12" y2="25" fill="none" />
+      <line x1="15" y1="17" x2="16" y2="25" fill="none" />
+      <line x1="9" y1="25" x2="19" y2="25" fill="none" />
+    </g>
+
+    <!-- Ankh (58,12) -->
+    <g transform="translate(58, 12)" fill="none" stroke-width="1.8">
+      <ellipse cx="9" cy="6.5" rx="4.2" ry="5.5" />
+      <line x1="9" y1="12" x2="9" y2="26" />
+      <line x1="3" y1="15" x2="15" y2="15" />
+    </g>
+
+    <!-- Water Ripples (96,15) -->
+    <g transform="translate(96, 15)" fill="none" stroke-width="1.5">
+      <polyline points="0,4 5,0 10,4 15,0 20,4 25,0 30,4" />
+      <polyline points="0,10 5,6 10,10 15,6 20,10 25,6 30,10" />
+      <polyline points="0,16 5,12 10,16 15,12 20,16 25,12 30,16" />
+    </g>
+
+    <!-- Wedjat / Eye of Horus (146,13) -->
+    <g transform="translate(146, 13)" fill="none" stroke-width="1.5">
+      <path d="M2 5 C9 0, 21 0, 28 5" />
+      <path d="M3 10 C10 4, 20 4, 27 10 C20 15, 10 15, 3 10 Z" />
+      <circle cx="15" cy="9.5" r="2.6" fill="#B69460" />
+      <path d="M15 13 L15 20 L12 23" />
+      <path d="M18 13 L23 19 C25 21, 27 20, 26 18" />
+    </g>
+
+    <!-- Lotus Flower (196,12) -->
+    <g transform="translate(196, 12)">
+      <path d="M12 20 C6 15, 4 9, 6 4 C9 8, 11 12, 12 16 C13 12, 15 8, 18 4 C20 9, 18 15, 12 20 Z" stroke="none" />
+      <path d="M12 16 L12 2 L9 7 M12 2 L15 7" fill="none" stroke-width="1.5" />
+      <line x1="12" y1="19" x2="12" y2="26" fill="none" stroke-width="1.6" />
+    </g>
+
+    <!-- Row 2 (y ~ 56..82) -->
+    <!-- Seated Scribe Figure (16,58) -->
+    <g transform="translate(16, 58)">
+      <circle cx="9" cy="5" r="3.4" stroke="none" />
+      <path d="M6 10 L12 10 L13 19 L21 19 L21 26 L18 26 L18 22 L6 22 Z" stroke="none" />
+      <path d="M12 13 L19 13 L21 9" fill="none" stroke-width="1.6" />
+      <line x1="4" y1="26" x2="23" y2="26" fill="none" stroke-width="1.5" />
+    </g>
+
+    <!-- Scarab Beetle (58,58) -->
+    <g transform="translate(58, 58)">
+      <ellipse cx="12" cy="14" rx="5.5" ry="7.5" stroke="none" />
+      <circle cx="12" cy="6" r="2.6" stroke="none" />
+      <path d="M7 9 L2 6 M7 14 L2 14 M7 19 L3 23 M17 9 L22 6 M17 14 L22 14 M17 19 L21 23" fill="none" stroke-width="1.4" />
+    </g>
+
+    <!-- Djed Pillar (104,56) -->
+    <g transform="translate(104, 56)" stroke="none">
+      <rect x="6" y="4" width="6" height="23" rx="1" />
+      <rect x="2" y="5" width="14" height="2.4" rx="1" />
+      <rect x="2" y="9" width="14" height="2.4" rx="1" />
+      <rect x="2" y="13" width="14" height="2.4" rx="1" />
+      <rect x="3" y="25" width="12" height="3" rx="1" />
+    </g>
+
+    <!-- Sacred Ibis Bird (148,58) -->
+    <g transform="translate(148, 58)">
+      <path d="M11 6 C14 3, 18 4, 19 8 L26 11 L20 11 C19 16, 15 20, 7 22 L3 23 L8 16 C7 12, 8 8, 11 6 Z" stroke="none" />
+      <line x1="12" y1="19" x2="12" y2="26" fill="none" />
+      <line x1="15" y1="18" x2="17" y2="26" fill="none" />
+      <line x1="9" y1="26" x2="20" y2="26" fill="none" />
+    </g>
+
+    <!-- Stepped Pyramid (196,60) -->
+    <g transform="translate(196, 60)" fill="none" stroke-width="1.6">
+      <polygon points="14,2 26,22 2,22" />
+      <line x1="6" y1="16" x2="22" y2="16" />
+      <line x1="10" y1="10" x2="18" y2="10" />
+    </g>
+
+    <!-- Row 3 (y ~ 104..132) -->
+    <!-- Cartouche (18,104) -->
+    <g transform="translate(18, 104)" fill="none" stroke-width="1.6">
+      <rect x="4" y="2" width="14" height="24" rx="7" />
+      <line x1="1" y1="26" x2="21" y2="26" />
+      <circle cx="11" cy="9" r="2.2" fill="#B69460" />
+      <line x1="11" y1="14" x2="11" y2="21" />
+      <line x1="8" y1="18" x2="14" y2="18" />
+    </g>
+
+    <!-- Papyrus Reed Trio (58,106) -->
+    <g transform="translate(58, 106)">
+      <path d="M4 24 L4 7 C4 3, 7 3, 7 7 L7 24 Z" stroke="none" />
+      <path d="M11 24 L11 5 C11 1, 14 1, 14 5 L14 24 Z" stroke="none" />
+      <path d="M18 24 L18 7 C18 3, 21 3, 21 7 L21 24 Z" stroke="none" />
+      <line x1="2" y1="24" x2="23" y2="24" fill="none" stroke-width="1.6" />
+    </g>
+
+    <!-- Owl Hieroglyph (102,106) -->
+    <g transform="translate(102, 106)">
+      <path d="M7 5 C7 2, 15 2, 15 5 L15 16 C15 20, 12 22, 8 23 L4 24 L8 18 C6 14, 6 8, 7 5 Z" stroke="none" />
+      <circle cx="9.5" cy="6.5" r="1.1" fill="#F4EBDD" stroke="none" />
+      <circle cx="12.5" cy="6.5" r="1.1" fill="#F4EBDD" stroke="none" />
+      <line x1="11" y1="20" x2="11" y2="26" fill="none" />
+      <line x1="8" y1="26" x2="15" y2="26" fill="none" />
+    </g>
+
+    <!-- Walking Traveler (148,105) -->
+    <g transform="translate(148, 105)">
+      <circle cx="12" cy="4" r="3" stroke="none" />
+      <path d="M9 8 L14 8 L13 17 L19 25 L16 26 L11 19 L7 26 L4 25 L9 16 Z" stroke="none" />
+      <path d="M14 10 L19 14 M9 10 L5 15" fill="none" stroke-width="1.6" />
+    </g>
+
+    <!-- Crook & Flail (196,106) -->
+    <g transform="translate(196, 106)" fill="none" stroke-width="1.6">
+      <path d="M6 25 L6 8 C6 3, 13 3, 13 8" />
+      <line x1="16" y1="25" x2="23" y2="6" />
+      <polyline points="23,6 20,13 23,13" />
+    </g>
+
+    <!-- Row 4 (y ~ 152..180) -->
+    <!-- Solar Disk & Horns (16,154) -->
+    <g transform="translate(16, 154)" fill="none" stroke-width="1.5">
+      <circle cx="12" cy="12" r="5" fill="#B69460" />
+      <path d="M3 7 C5 18, 19 18, 21 7" />
+      <line x1="12" y1="2" x2="12" y2="4" />
+      <line x1="12" y1="20" x2="12" y2="23" />
+    </g>
+
+    <!-- Neb Basket & Cup (58,158) -->
+    <g transform="translate(58, 158)" stroke="none">
+      <path d="M2 6 L24 6 C22 15, 4 15, 2 6 Z" />
+      <rect x="4" y="18" width="18" height="3" rx="1" />
+    </g>
+
+    <!-- Cobra / Uraeus (104,154) -->
+    <g transform="translate(104, 154)" fill="none" stroke-width="1.7">
+      <path d="M12 25 L4 25 C2 25, 2 20, 6 20 L10 20 C14 20, 14 14, 10 11 C8 9, 8 4, 12 4 C15 4, 16 7, 13 9" />
+    </g>
+
+    <!-- Falcon Wings (146,156) -->
+    <g transform="translate(146, 156)" stroke="none">
+      <path d="M13 10 C7 4, 2 6, 1 11 L13 13 L25 11 C24 6, 19 4, 13 10 Z" />
+      <circle cx="13" cy="7" r="2.6" />
+    </g>
+
+    <!-- Shen Ring (196,154) -->
+    <g transform="translate(196, 154)" fill="none" stroke-width="1.7">
+      <circle cx="12" cy="11" r="7" />
+      <line x1="4" y1="20" x2="20" y2="20" />
+      <line x1="12" y1="18" x2="12" y2="23" />
+    </g>
+
+    <!-- Row 5 (y ~ 198..228) -->
+    <!-- Maat Feather (18,198) -->
+    <g transform="translate(18, 198)">
+      <path d="M8 25 L8 8 C8 3, 14 2, 15 6 C15 11, 13 16, 10 20 L10 25 Z" stroke="none" />
+      <line x1="11" y1="8" x2="11" y2="26" fill="none" stroke-width="1.3" />
+    </g>
+
+    <!-- Double Plume Crown (58,198) -->
+    <g transform="translate(58, 198)" fill="none" stroke-width="1.5">
+      <rect x="4" y="18" width="16" height="5" rx="1" fill="#B69460" />
+      <path d="M7 18 L7 6 C7 3, 11 3, 11 6 L11 18" />
+      <path d="M13 18 L13 6 C13 3, 17 3, 17 6 L17 18" />
+    </g>
+
+    <!-- Libation Vase (104,200) -->
+    <g transform="translate(104, 200)">
+      <path d="M7 4 L13 4 L12 8 C16 11, 16 19, 12 22 L12 25 L8 25 L8 22 C4 19, 4 11, 8 8 Z" stroke="none" />
+      <path d="M14 9 L19 14" fill="none" stroke-width="1.4" />
+    </g>
+
+    <!-- Horizontal Waves Small (146,204) -->
+    <g transform="translate(146, 204)" fill="none" stroke-width="1.5">
+      <polyline points="0,4 5,0 10,4 15,0 20,4 25,0" />
+      <polyline points="0,11 5,7 10,11 15,7 20,11 25,7" />
+    </g>
+
+    <!-- Khufu Geometric Stepped Shrine (196,200) -->
+    <g transform="translate(196, 200)" fill="none" stroke-width="1.5">
+      <rect x="4" y="8" width="18" height="15" />
+      <line x1="2" y1="8" x2="24" y2="8" />
+      <line x1="8" y1="23" x2="8" y2="14" />
+      <line x1="18" y1="23" x2="18" y2="14" />
+      <line x1="8" y1="14" x2="18" y2="14" />
+    </g>
+
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 """
-BuildWise-AI — Local SQLite Storage for Projects & Recommendation History
+BuildMate — Local SQLite Storage for Projects & Recommendation History
 
 Maintains local SQLite persistence for saved PC builds, upgrade plans, and
 workflow snapshots without altering the production catalog datasets.
@@ -13,12 +13,17 @@ from pathlib import Path
 import sqlite3
 from typing import Any, Dict, List, Optional
 
-DEFAULT_DB_PATH = Path(os.environ.get("BUILDWISE_DB_PATH", Path(__file__).resolve().parent.parent.parent / "data" / "buildwise_projects.db"))
+DEFAULT_DB_PATH = Path(
+    os.environ.get("BUILDMATE_DB_PATH")
+    or os.environ.get("BUILDWISE_DB_PATH")
+    or (Path(__file__).resolve().parent.parent.parent / "data" / "buildmate_projects.db")
+)
 
 
 def get_connection(db_path: Optional[Path | str] = None) -> sqlite3.Connection:
     """Returns an SQLite connection configured with Row factory."""
-    path = Path(db_path) if db_path else Path(os.environ.get("BUILDWISE_DB_PATH", DEFAULT_DB_PATH))
+    env_db = os.environ.get("BUILDMATE_DB_PATH") or os.environ.get("BUILDWISE_DB_PATH")
+    path = Path(db_path) if db_path else Path(env_db or DEFAULT_DB_PATH)
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(path))
     conn.row_factory = sqlite3.Row

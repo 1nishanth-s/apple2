@@ -1,4 +1,4 @@
-# BuildWise-AI — Data Dictionary & Dataset Consolidation Reference
+# BuildMate — Data Dictionary & Dataset Consolidation Reference
 
 ## 1. Canonical Production Datasets
 

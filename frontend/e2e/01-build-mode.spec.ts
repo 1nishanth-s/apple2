@@ -7,7 +7,7 @@ test.describe('Build Mode End-to-End Workflow', () => {
   }) => {
     // 1. Open Application and verify Dashboard
     await page.goto('/');
-    await expect(page).toHaveTitle(/BuildWise/i);
+    await expect(page).toHaveTitle(/BuildMate/i);
 
     // Verify Dashboard key elements
     const heading = page.locator('h1');

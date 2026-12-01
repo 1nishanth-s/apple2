@@ -38,7 +38,7 @@ class ApiAndRecommenderTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertEqual(data["status"], "ok")
-        self.assertEqual(data["app"], "BuildWise-AI")
+        self.assertEqual(data["app"], "BuildMate")
         self.assertTrue(data["models"]["cpu_model_available"])
         self.assertTrue(data["models"]["gpu_model_available"])
 

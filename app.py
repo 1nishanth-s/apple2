@@ -680,7 +680,7 @@ def reset_upgrade_mode():
 # STREAMLIT USER INTERFACE & STATE MANAGEMENT
 # =============================================================================
 
-st.set_page_config(page_title="BuildWise-AI", page_icon="🖥️", layout="wide")
+st.set_page_config(page_title="BuildMate", page_icon="🖥️", layout="wide")
 
 # Initialize session state keys
 if "build_budget" not in st.session_state:
@@ -702,7 +702,7 @@ if "selected_upgrade" not in st.session_state:
     st.session_state.selected_upgrade = None
 
 # Header banner
-st.title("BuildWise-AI — PC Component Intelligence System")
+st.title("BuildMate — PC Component Intelligence System")
 st.caption(
     "PC hardware selection, verified Indian retail price tracking, compatibility analysis, "
     "and empirical benchmark intelligence · India · INR"
@@ -747,7 +747,7 @@ def load_performance_service():
 perf_service = load_performance_service()
 
 # Sidebar Navigation
-st.sidebar.title("BuildWise-AI Navigation")
+st.sidebar.title("BuildMate Navigation")
 page = st.sidebar.radio(
     "Select Mode / View",
     [
@@ -831,7 +831,7 @@ if page == "Home / Dataset Overview":
 elif page == "Build Mode (Guided)":
     st.subheader("2. Guided PC Build Mode")
     st.caption(
-        "Select components sequentially step-by-step. BuildWise-AI verifies deterministic compatibility rules, "
+        "Select components sequentially step-by-step. BuildMate verifies deterministic compatibility rules, "
         "tracks your recorded budget in INR, and presents verified benchmark information without arbitrary rankings."
     )
 
@@ -1415,7 +1415,7 @@ elif page == "Component Catalog Browser":
 # =============================================================================
 elif page == "Compatibility Inspector":
     st.subheader("5. Deterministic Hardware Compatibility Inspection")
-    st.caption("Inspect cross-component hardware compatibility rules directly using the BuildWise-AI compatibility engine.")
+    st.caption("Inspect cross-component hardware compatibility rules directly using the BuildMate compatibility engine.")
 
     check_mode = st.selectbox(
         "Select Compatibility Check Mode",

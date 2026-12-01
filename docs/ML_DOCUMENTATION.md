@@ -1,4 +1,4 @@
-# BuildWise-AI — Machine Learning & Workload Scoring Documentation
+# BuildMate — Machine Learning & Workload Scoring Documentation
 
 ## 1. Production Regression Pipelines
 
@@ -25,7 +25,7 @@ Using `experiments/performance_prediction/models/reliability_profiles.json`:
 - `SUPPORTED`: Numeric features inside training range and well-represented categorical values (`>= 5` training observations).
 - `LIMITED EVIDENCE`: Numeric features inside range, paired with rarer categories (`< 5` observations, e.g., `Xe-HPG`, `RDNA 4`, uncommon sockets).
 - `OUTSIDE TRAINING RANGE`: Valid specification vector extrapolating outside documented training bounds (e.g., `48 GB` workstation VRAM, `720 MHz` SFF base clock, `50W` Arc Pro A40).
-- `UNSUPPORTED`: Missing required specifications or non-positive prediction; BuildWise-AI never fabricates specs (`168 / 168` production catalog GPUs covered, including `150` `ACTIVE` and `18` `UNKNOWN`-lifecycle `VERIFIED_INDIAN_LISTING` GPUs; archived unenriched GPUs honestly remain `UNSUPPORTED`).
+- `UNSUPPORTED`: Missing required specifications or non-positive prediction; BuildMate never fabricates specs (`168 / 168` production catalog GPUs covered, including `150` `ACTIVE` and `18` `UNKNOWN`-lifecycle `VERIFIED_INDIAN_LISTING` GPUs; archived unenriched GPUs honestly remain `UNSUPPORTED`).
 
 ## 3. Workload-Aware Performance Scoring (`workload_scoring.py`)
 

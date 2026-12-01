@@ -1,4 +1,4 @@
-# BuildWise-AI — System Architecture
+# BuildMate — System Architecture
 
 ```mermaid
 flowchart LR
@@ -23,7 +23,7 @@ flowchart LR
     subgraph DATA ["Canonical Datasets & Persistence"]
         CSV["data/components.csv, prices.csv, benchmarks.csv, component_market_status.csv"]
         MLCSV["data/ml/gpu_specifications_v1.csv, cpu_benchmark_expansion_v1.csv"]
-        DB["SQLite Persistence (src/storage/db.py -> data/buildwise_projects.db)"]
+        DB["SQLite Persistence (src/storage/db.py -> data/buildmate_projects.db)"]
         OUT["ReportLab PDF & CSV Exporters (src/export/)"]
     end
 

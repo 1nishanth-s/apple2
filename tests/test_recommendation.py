@@ -40,7 +40,7 @@ class ModernApplicationAndCatalogTests(unittest.TestCase):
         # Verify title and header
         titles = [item.value for item in app.title]
         self.assertTrue(
-            any("BuildWise-AI — PC Component Intelligence System" in t for t in titles),
+            any("BuildMate — PC Component Intelligence System" in t for t in titles),
             "Expected system title not found in app.title",
         )
 

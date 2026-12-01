@@ -6,7 +6,7 @@ import { BuildDetails } from '../pages/BuildDetails';
 import { UpgradeDetails } from '../pages/UpgradeDetails';
 import { Sidebar } from '../components/layout/Sidebar';
 
-describe('BuildWise-AI Frontend Tests', () => {
+describe('BuildMate Frontend Tests', () => {
   it('1. Renders App navigation and verifies sidebar is strictly navigation-only', () => {
     render(<App />);
 

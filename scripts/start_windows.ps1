@@ -1,4 +1,4 @@
-# BuildWise-AI — Windows Launch Script
+# BuildMate — Windows Launch Script
 # Starts FastAPI + Uvicorn (serving the built React frontend) or Streamlit.
 
 param(
@@ -18,13 +18,13 @@ if (-not (Test-Path $VenvPython)) {
 }
 
 if ($Streamlit) {
-    Write-Host "Starting BuildWise-AI Streamlit dashboard at http://localhost:8501/ ..." -ForegroundColor Cyan
+    Write-Host "Starting BuildMate Streamlit dashboard at http://localhost:8501/ ..." -ForegroundColor Cyan
     & $VenvPython -m streamlit run app.py
 } else {
     if (-not (Test-Path "frontend\dist\index.html")) {
         Write-Warning "frontend\dist\index.html not found. Run 'cd frontend; npm run build' so http://${BindHost}:${Port}/ serves the UI."
     }
-    Write-Host "Starting BuildWise-AI FastAPI platform at http://${BindHost}:${Port}/ ..." -ForegroundColor Cyan
+    Write-Host "Starting BuildMate FastAPI platform at http://${BindHost}:${Port}/ ..." -ForegroundColor Cyan
     if ($Reload) {
         & $VenvPython -m uvicorn src.api.main:app --host $BindHost --port $Port --reload
     } else {

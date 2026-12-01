@@ -1,4 +1,4 @@
-# BuildWise-AI — Windows Fresh Setup Script
+# BuildMate — Windows Fresh Setup Script
 # Creates .venv, installs Python requirements, runs frontend npm ci & build,
 # and validates production CSV datasets.
 
@@ -11,7 +11,7 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoRoot
 
-Write-Host "=== BuildWise-AI v1.0 Windows Setup ===" -ForegroundColor Cyan
+Write-Host "=== BuildMate v1.0 Windows Setup ===" -ForegroundColor Cyan
 
 # 1. Verify prerequisites
 & $PythonExe --version
@@ -53,4 +53,4 @@ if (-not $SkipFrontendBuild) {
     }
 }
 
-Write-Host "Setup complete! Run .\scripts\start_windows.ps1 to launch BuildWise-AI." -ForegroundColor Green
+Write-Host "Setup complete! Run .\scripts\start_windows.ps1 to launch BuildMate." -ForegroundColor Green

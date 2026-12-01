@@ -4,16 +4,16 @@ import { Cpu, Sparkles, Workflow } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   return (
-    <header className="h-14 border-b border-canvas-border bg-canvas-panel/90 backdrop-blur-md px-6 flex items-center justify-between z-20">
+    <header className="h-14 border-b border-[#DECDB3] bg-[#FFFDF8] px-6 flex items-center justify-between z-20 shrink-0 shadow-[0_1px_4px_rgba(43,41,35,0.04)]">
       <div className="flex items-center gap-6">
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-            <Cpu size={18} className="text-white" />
+          <div className="h-8 w-8 rounded-lg bg-[#B34230] flex items-center justify-center shadow-sm group-hover:bg-[#963425] transition-colors">
+            <Cpu size={18} className="text-[#FFFDF8]" />
           </div>
           <div>
-            <div className="text-sm font-bold tracking-tight text-slate-100 flex items-center gap-1.5">
-              BuildWise-AI
-              <span className="text-[10px] uppercase font-mono px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            <div className="text-sm font-display font-bold tracking-tight text-[#2B2923] flex items-center gap-1.5">
+              BuildMate
+              <span className="text-[10px] uppercase font-mono px-1.5 py-0.2 rounded bg-[#B34230]/12 text-[#B34230] border border-[#B34230]/25 font-semibold">
                 v2.0
               </span>
             </div>
@@ -22,14 +22,14 @@ export const Navbar: React.FC = () => {
       </div>
 
       <div className="flex items-center gap-3">
-        <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-950/60 border border-indigo-500/30 text-[11px] text-indigo-300 font-mono">
-          <Sparkles size={12} className="text-indigo-400 animate-pulse" />
+        <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-[#3F6A4B]/10 border border-[#3F6A4B]/25 text-[11px] text-[#3F6A4B] font-mono font-semibold">
+          <Sparkles size={12} className="text-[#3F6A4B]" />
           <span>Ridge Regression Models Active</span>
         </div>
 
         <Link
           to="/history"
-          className="p-1.5 rounded-lg border border-canvas-border text-slate-400 hover:text-slate-200 hover:bg-canvas-panelAlt transition"
+          className="p-1.5 rounded-lg border border-[#DECDB3] bg-[#F8F1E5] text-[#635D50] hover:text-[#B34230] hover:border-[#B34230]/40 hover:bg-[#FFFDF8] transition"
           title="Recommendation History"
         >
           <Workflow size={16} />

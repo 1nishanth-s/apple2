@@ -1,9 +1,9 @@
-# BuildWise-AI — Intelligent PC Component Recommendation & Upgrade Platform
+# BuildMate — Intelligent PC Component Recommendation & Upgrade Platform
 
-**BuildWise-AI** is a modern, full-stack, AI-powered PC component recommendation and upgrade intelligence system tailored for the Indian hardware market with verified INR pricing.
+**BuildMate** is a modern, full-stack, AI-powered PC component recommendation and upgrade intelligence system tailored for the Indian hardware market with verified INR pricing.
 
-Designed for college project reviews, academic demonstrations, and real-world PC building, BuildWise-AI features:
-- **Interactive Visual Canvas:** Left-to-right horizontal React Flow hardware architecture canvas.
+Designed for college project reviews, academic demonstrations, and real-world PC building, BuildMate features:
+- **Interactive Visual Canvas:** Desert Modern top-to-bottom vertical spine-and-branch React Flow hardware workflow canvas (`#F4EBDD` sandstone surface, terracotta flow connectors `#B34230`, and crisp component cards).
 - **Dependency-Aware Upgrade Mode:** Detects multi-component hardware bottlenecks (e.g., GPU upgrades requiring higher-wattage PSU replacements; CPU upgrades requiring new socket Motherboards and DDR5 RAM) and retains reusable parts at ₹0.
 - **Supervised ML Performance Prediction:** Serialized scikit-learn Ridge Regression models predicting Cinebench R23 Multi-Core scores (CPU, `alpha=25.0`) and 3DMark Time Spy Graphics scores (GPU, `alpha=0.1`), paired with empirical reliability classification and `p05–p95` workload scoring (`v1.1`).
 - **Curated Production Datasets:** `1,072` production catalog components (`987 ACTIVE + 85 UNKNOWN`, all `100%` eligible for new purchases with verified Indian listings and valid INR prices; `136` discontinued/unpriced legacy records archived under `archive/catalog_excluded/`), `1,131` Indian retail price observations, and `235` operational empirical benchmarks (`139` CPU / `96` GPU, plus `41` archived CPU benchmarks and `28` CPU expansion rows preserving all `208` CPU / `96` GPU ML training records).
@@ -29,7 +29,7 @@ flowchart LR
         DepResolver["Bounded Multi-Component Dependency Loop"]
         Compat["Deterministic Compatibility Engine"]
         MLService["ML Performance Prediction Service"]
-        Storage["SQLite Persistence (buildwise_projects.db)"]
+        Storage["SQLite Persistence (buildmate_projects.db)"]
         Exporters["ReportLab PDF & CSV Exporters"]
     end
 
@@ -66,7 +66,7 @@ flowchart LR
 
 ## 2. Requirements & Prerequisites
 
-To run BuildWise-AI on another Windows laptop, ensure the following software is installed:
+To run BuildMate on another Windows laptop, ensure the following software is installed:
 
 1. **Operating System:** Windows 10 or Windows 11 (64-bit).
 2. **Python:** Python 3.10, 3.11, or 3.12 ([Download Python](https://www.python.org/downloads/)).
@@ -82,8 +82,8 @@ Open **Command Prompt (`cmd`)** or **PowerShell** and follow these steps:
 
 ### Step 1: Clone the Repository
 ```bat
-git clone https://github.com/1nishanth-s/new_apple.git
-cd new_apple
+git clone https://github.com/1nishanth-s/apple2.git
+cd apple2
 ```
 
 ### Step 2: Set Up Python Virtual Environment
@@ -128,7 +128,7 @@ npm run build
 
 ### Option A: Modern Full-Stack Platform (FastAPI + React Canvas) — Recommended
 
-BuildWise-AI's FastAPI backend serves the compiled React application directly and automatically initializes SQLite (`data/buildwise_projects.db`) on startup:
+BuildMate's FastAPI backend serves the compiled React application directly and automatically initializes SQLite (`data/buildmate_projects.db`) on startup:
 
 1. In the repository root with `.venv` active (or via `.\scripts\start_windows.ps1`):
    ```bat
@@ -154,7 +154,7 @@ Open `http://localhost:8501/` in your browser.
 ## 5. Machine Learning Models & Datasets
 
 ### Serialized Models
-BuildWise-AI uses pre-trained scikit-learn Ridge Regression pipelines serialized with `joblib`:
+BuildMate uses pre-trained scikit-learn Ridge Regression pipelines serialized with `joblib`:
 - **CPU Multi-Core Pipeline:** `experiments/performance_prediction/models/best_cpu_pipeline.joblib`  
   *Algorithm:* Ridge Regression ($\alpha=25.0$ with engineered socket/core/DDR5 features)  
   *Target:* Cinebench R23 Multi-Core benchmark points (`208` observations across `11` socket groups).
@@ -215,13 +215,13 @@ npx playwright test
 - `src/recommender/staged_recommender.py`: Staged recommendation engine, bounded multi-component dependency loop, and React Flow graph construction.
 - `src/compatibility.py`: Deterministic compatibility evaluation rules (socket, memory generation, clearance, power).
 - `src/performance_service.py`: Wrapper for supervised CPU and GPU ML predictions.
-- `src/storage/db.py`: Local SQLite persistence (`buildwise_projects.db`) with automatic table initialization.
+- `src/storage/db.py`: Local SQLite persistence (`buildmate_projects.db`) with automatic table initialization.
 - `src/export/`: ReportLab PDF exporter and Excel-compatible CSV exporter.
-- `frontend/src/pages/WorkflowCanvas.tsx`: Interactive horizontal workflow canvas with live budget tracker and properties panel.
+- `frontend/src/pages/WorkflowCanvas.tsx`: Interactive vertical spine workflow canvas with live budget tracker and properties panel.
 - `frontend/src/components/nodes/WorkflowNode.tsx`: Custom React Flow nodes displaying component status, upgrade roles, and specs.
 
 ---
 
 ## 8. License & Provenance
 
-BuildWise-AI builds upon public hardware specifications and open benchmark datasets. Retailer price observations represent dated snapshots from Indian retailers to ensure reproducible and deterministic recommendations without live scraping dependencies.
+BuildMate builds upon public hardware specifications and open benchmark datasets. Retailer price observations represent dated snapshots from Indian retailers to ensure reproducible and deterministic recommendations without live scraping dependencies.

@@ -1,6 +1,6 @@
-# BuildWise-AI — Development History (Phases 1–31)
+# BuildMate — Development History (Phases 1–31)
 
-This document summarizes the engineering evolution of BuildWise-AI through Version 1.0 (historical intermediate phase audits and staging artifacts are excluded from this streamlined distribution).
+This document summarizes the engineering evolution of BuildMate through Version 1.0 (historical intermediate phase audits and staging artifacts are excluded from this streamlined distribution).
 
 | Phases | Milestone | Key Outcomes |
 | --- | --- | --- |
