@@ -34,6 +34,15 @@ Normalization version `v1.1-p05-p95-clipped` maps CPU and GPU predicted scores o
 - **Productivity:** `0.70 × CPU_index + 0.30 × GPU_index`
 - **General Purpose:** `0.50 × CPU_index + 0.50 × GPU_index`
 
+## 4. Experimental Challenger Evaluation (`RandomForestRegressor`)
+
+- **Why Random Forest was tested:** To evaluate whether a non-linear tree ensemble (`RandomForestRegressor(n_estimators=200, max_depth=12, min_samples_leaf=2, random_state=42)`) could capture non-linear hardware interactions better than regularized linear regression on the `208` CPU and `96` GPU benchmark datasets.
+- **Training & Comparison Protocol:** Trained via `experiments/performance_prediction/train_challenger_rf.py` using the exact same feature sets, leakage guardrails, 5-fold `GroupKFold`, and `GroupShuffleSplit(test_size=0.2, random_state=42)` holdout splits as Ridge Regression.
+- **Actual Results:**
+  - **CPU (Cinebench R23 Multi-Core):** Ridge Regression achieved CV **R² = 0.921** (MAE = `2,871.0`, RMSE = `3,996.8`) and Holdout **R² = 0.971** (MAE = `1,366.7`), outperforming Random Forest (CV **R² = 0.883**, MAE = `3,569.1`, RMSE = `5,163.0`; Holdout **R² = 0.969**, MAE = `1,694.8`).
+  - **GPU (3DMark Time Spy Graphics):** Ridge Regression achieved CV **R² = 0.889** (MAE = `1,858.1`, RMSE = `2,243.5`) and Holdout **R² = 0.963** (MAE = `2,072.3`), outperforming Random Forest (CV **R² = 0.781**, MAE = `2,630.6`, RMSE = `3,455.0`; Holdout **R² = 0.785**, MAE = `4,585.1`).
+- **Production Decision:** **Ridge Regression remains the active production model** for both CPU and GPU because it generalizes more reliably across unseen socket and silicon die groups; Random Forest is retained strictly as an experimental challenger in the AI Model Lab.
+
 ## 4. Reproducing Datasets & Running Inference
 
 ```powershell
