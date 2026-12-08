@@ -71,6 +71,7 @@ def on_startup():
 class BuildRequest(BaseModel):
     usage: str = Field(..., description="Primary usage (e.g. Gaming, Programming, Content Creation, Office Work)")
     budget: int = Field(..., gt=0, description="Total budget in Indian Rupees (INR)")
+    include_extra_storage: bool = Field(default=False, description="Include extra storage if remaining budget allows")
 
 
 class UpgradeRequest(BaseModel):
@@ -117,45 +118,18 @@ def health_check():
 
 @app.get("/api/ml/models")
 def get_ml_models_info():
-    """Returns metadata, validation metrics, and reliability profiles for production and experimental models."""
+    """Returns metadata, validation metrics, and reliability profiles for CPU and GPU models."""
     perf_svc = get_performance_service()
-    cpu_prod_meta = perf_svc.get_cpu_metadata()
-    gpu_prod_meta = perf_svc.get_gpu_metadata()
-    cpu_exp_meta = perf_svc.get_cpu_challenger_metadata()
-    gpu_exp_meta = perf_svc.get_gpu_challenger_metadata()
-
     return {
         "cpu": {
             "available": perf_svc.is_cpu_model_available(),
-            "status": "production",
-            "is_active_production": True,
-            "metadata": cpu_prod_meta,
+            "metadata": perf_svc.get_cpu_metadata(),
             "reliability_profile": perf_svc.get_reliability_profile("cpu"),
         },
         "gpu": {
             "available": perf_svc.is_gpu_model_available(),
-            "status": "production",
-            "is_active_production": True,
-            "metadata": gpu_prod_meta,
+            "metadata": perf_svc.get_gpu_metadata(),
             "reliability_profile": perf_svc.get_reliability_profile("gpu"),
-        },
-        "experimental": {
-            "cpu": {
-                "available": perf_svc.is_cpu_challenger_available(),
-                "status": "experimental" if perf_svc.is_cpu_challenger_available() else "unavailable",
-                "is_active_production": False,
-                "metadata": cpu_exp_meta,
-            },
-            "gpu": {
-                "available": perf_svc.is_gpu_challenger_available(),
-                "status": "experimental" if perf_svc.is_gpu_challenger_available() else "unavailable",
-                "is_active_production": False,
-                "metadata": gpu_exp_meta,
-            },
-        },
-        "active_production_models": {
-            "cpu": cpu_prod_meta.get("selected_algorithm", "Ridge Regression (alpha=25.0)"),
-            "gpu": gpu_prod_meta.get("selected_algorithm", "Ridge Regression (alpha=0.1)"),
         },
     }
 
@@ -249,7 +223,11 @@ def build_recommendation(payload: BuildRequest):
         )
 
     try:
-        rec = generate_build_recommendation(payload.usage, payload.budget)
+        rec = generate_build_recommendation(
+            payload.usage,
+            payload.budget,
+            include_extra_storage=payload.include_extra_storage,
+        )
         if rec.get("error"):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,

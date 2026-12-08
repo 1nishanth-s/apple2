@@ -187,6 +187,7 @@ export interface CatalogSummary {
 export interface BuildRequest {
   usage: string;
   budget: number;
+  include_extra_storage?: boolean;
 }
 
 export interface UpgradeRequest {

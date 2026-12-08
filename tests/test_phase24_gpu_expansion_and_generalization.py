@@ -47,31 +47,31 @@ class Phase24GpuExpansionAndGeneralizationTests(unittest.TestCase):
         self.assertEqual(len(cpu_rows), 139)
         arch_bench = pd.read_csv(ROOT / "archive" / "catalog_excluded" / "benchmarks_excluded.csv")
         self.assertEqual(len(cpu_rows) + len(arch_bench[arch_bench["category"] == "cpu"]), 180)
-        self.assertEqual(len(gpu_rows), 96)
+        self.assertEqual(len(gpu_rows), 102)
         self.assertEqual(set(gpu_rows["benchmark_suite"]), {"3DMark Time Spy"})
         self.assertEqual(set(gpu_rows["benchmark_metric"]), {"Graphics Score"})
         self.assertTrue(gpu_rows["source_url"].notna().all())
-        self.assertEqual(gpu_rows["component_id"].nunique(), 96)
+        self.assertEqual(gpu_rows["component_id"].nunique(), 102)
         self.assertGreaterEqual(self.cpu_meta["dataset"]["sample_count"], 180)
 
     def test_02_expanded_architecture_and_die_coverage(self):
         """Confirms expanded architecture and physical silicon die coverage."""
-        self.assertEqual(len(self.gpu_df), 96)
+        self.assertEqual(len(self.gpu_df), 102)
         self.assertGreaterEqual(self.gpu_df["group_id"].nunique(), 38)
         archs = set(self.gpu_df["architecture"])
         for expected in ("Blackwell", "RDNA 4", "Xe-HPG", "Xe2-HPG", "Turing", "Ampere", "Ada Lovelace", "RDNA 3", "RDNA 2"):
             self.assertIn(expected, archs)
 
     def test_03_die_isolated_generalization_and_positive_holdout_r2(self):
-        """Confirms GPU Ridge(alpha=0.1) achieves strong GroupKFold CV and positive Holdout R²."""
-        self.assertEqual(self.gpu_meta["selected_algorithm"], "Ridge Regression (alpha=0.1)")
+        """Confirms GPU Ridge(alpha=1.0) achieves strong GroupKFold CV and positive Holdout R²."""
+        self.assertEqual(self.gpu_meta["selected_algorithm"], "Ridge Regression (alpha=1.0)")
         res = evaluate_group_cv_and_holdout(
             df=self.gpu_df,
             numeric_features=config.GPU_NUMERIC_FEATURES,
             categorical_features=config.GPU_CATEGORICAL_FEATURES,
             target_col=config.GPU_TARGET,
             group_col="group_id",
-            alpha=0.1,
+            alpha=1.0,
             n_splits=5,
         )
         self.assertGreater(res["ridge_cv"]["r2_mean"], 0.85)

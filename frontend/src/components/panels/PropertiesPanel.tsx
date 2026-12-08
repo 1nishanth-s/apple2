@@ -238,23 +238,35 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
             </div>
 
             {nodeData.mlPrediction.reliabilityStatus && (
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] uppercase font-mono tracking-wider text-[#635D50] font-semibold">
-                  Coverage Status
-                </span>
-                <span
-                  className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
-                    nodeData.mlPrediction.reliabilityStatus === 'SUPPORTED'
-                      ? 'bg-[#3F6A4B]/12 text-[#3F6A4B] border-[#3F6A4B]/35'
-                      : nodeData.mlPrediction.reliabilityStatus === 'LIMITED EVIDENCE'
-                      ? 'bg-[#C49650]/20 text-[#8D521B] border-[#C49650]/50'
-                      : nodeData.mlPrediction.reliabilityStatus === 'OUTSIDE TRAINING RANGE'
-                      ? 'bg-[#B34230]/12 text-[#B34230] border-[#B34230]/35'
-                      : 'bg-[#E6D5B8] text-[#635D50] border-[#DECDB3]'
-                  }`}
-                >
-                  {nodeData.mlPrediction.reliabilityStatus}
-                </span>
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] uppercase font-mono tracking-wider text-[#635D50] font-semibold">
+                    Coverage Status
+                  </span>
+                  <span
+                    title={
+                      nodeData.mlPrediction.reliabilityStatus === 'LIMITED EVIDENCE'
+                        ? 'Component specs lie near the tail of training examples or an uncommon category; prediction remains valid.'
+                        : undefined
+                    }
+                    className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                      nodeData.mlPrediction.reliabilityStatus === 'SUPPORTED'
+                        ? 'bg-[#3F6A4B]/12 text-[#3F6A4B] border-[#3F6A4B]/35'
+                        : nodeData.mlPrediction.reliabilityStatus === 'LIMITED EVIDENCE'
+                        ? 'bg-[#C49650]/20 text-[#8D521B] border-[#C49650]/50'
+                        : nodeData.mlPrediction.reliabilityStatus === 'OUTSIDE TRAINING RANGE'
+                        ? 'bg-[#B34230]/12 text-[#B34230] border-[#B34230]/35'
+                        : 'bg-[#E6D5B8] text-[#635D50] border-[#DECDB3]'
+                    }`}
+                  >
+                    {nodeData.mlPrediction.reliabilityStatus}
+                  </span>
+                </div>
+                {nodeData.mlPrediction.reliabilityStatus === 'LIMITED EVIDENCE' && (
+                  <p className="text-[10px] text-[#635D50] leading-snug">
+                    Specs sit near the tail of training data (e.g., flagship hardware); prediction remains valid with slightly wider uncertainty.
+                  </p>
+                )}
               </div>
             )}
 

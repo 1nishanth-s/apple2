@@ -27,16 +27,7 @@
       "socket",
       "ram_type"
     ],
-    "engineered_features": [
-      "threads_per_core",
-      "cores_x_boost",
-      "threads_x_boost",
-      "log_cores",
-      "is_ddr5_platform",
-      "tdp_per_core"
-    ],
     "total_features": 8,
-    "total_engineered_features": 14,
     "feature_list": [
       "cores",
       "threads",
@@ -77,12 +68,12 @@
   },
   "metrics": {
     "cv": {
-      "mae_mean": 2870.9784719207737,
-      "mae_std": 1794.0484068438275,
-      "rmse_mean": 3996.7713869716763,
-      "rmse_std": 2571.34951754621,
-      "r2_mean": 0.9212851180303041,
-      "r2_std": 0.05074791986174693
+      "mae_mean": 3200.697678522519,
+      "mae_std": 1817.0423734805183,
+      "rmse_mean": 4372.56124927726,
+      "rmse_std": 2736.2510650535173,
+      "r2_mean": 0.9100076686158127,
+      "r2_std": 0.04430418988872451
     },
     "holdout": {
       "train_samples": 143,
@@ -92,21 +83,21 @@
         "amd_swrx8",
         "intel_lga1851"
       ],
-      "mae": 1366.7420084800688,
-      "rmse": 2324.5341803057754,
-      "r2": 0.9709882714667794
+      "mae": 1783.5856560878183,
+      "rmse": 2955.309869358192,
+      "r2": 0.953107025642013
     }
   },
   "artifacts": {
     "pipeline_file": "best_cpu_pipeline.joblib",
-    "pipeline_sha256": "90620358a674e2210741ebae9d0167f2ecbdd45e5b28ce6fc4b81c2a51e10b71",
-    "file_size_bytes": 5770
+    "pipeline_sha256": "f4b51d3232d040e07ea1fe1bb9662cf1dd83ee83c4c107f4d0dbb8cbe2282102",
+    "file_size_bytes": 4602
   },
   "environment": {
     "scikit_learn_version": "1.9.1",
     "joblib_version": "1.6.0",
-    "pandas_version": "3.0.6",
+    "pandas_version": "3.1.2",
     "numpy_version": "2.4.6",
-    "trained_at_utc": "2026-11-28T07:06:40.229085+00:00"
+    "trained_at_utc": "2026-12-08T04:14:07.863888+00:00"
   }
 }

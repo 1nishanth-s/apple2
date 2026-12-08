@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_HASHES = {
     "components.csv": "271c817fcc63ae3dd777ed6b35f7acfa5f76f9a9b796a6cddd2fd28096f93615",
     "prices.csv": "fe5f148e4a3481ffec1eda4248db6e98140dcedef6f14fac85558c32ddb8b262",
-    "benchmarks.csv": "c6364c3d2e22c1f4e595b7e19f08d9b30e52cd0053568c0a10e2aad9d4967728",
+    "benchmarks.csv": "198b5384b55b91818f482c822d4ad6e6427f57d7dffd93885aa4db33c9183ce4",
 }
 
 
@@ -84,8 +84,8 @@ class MlDatasetPreparationTests(unittest.TestCase):
         """2. Verifies that GPU dataset strictly filters 3DMark Time Spy records."""
         bench = pd.read_csv(BENCHMARKS_CSV)
         gpu_bench = bench[bench["benchmark_suite"] == "3DMark Time Spy"]
-        self.assertEqual(len(gpu_bench), 96)
-        self.assertEqual(len(self.df_gpu), 96)
+        self.assertEqual(len(gpu_bench), 102)
+        self.assertEqual(len(self.df_gpu), 102)
 
     def test_03_correct_benchmark_metric_selection(self):
         """3. Confirms correct metrics: Multi-Core Score for CPU, Graphics Score for GPU."""
@@ -199,12 +199,12 @@ class MlDatasetPreparationTests(unittest.TestCase):
             extract_cpu_record_features(invalid_cpu)
 
     def test_11_missing_benchmark_target_exclusion(self):
-        """11. Confirms unbenchmarked production GPUs (72 components) are excluded from the GPU training dataset."""
-        self.assertEqual(len(self.df_gpu), 96)
+        """11. Confirms unbenchmarked production GPUs (66 components) are excluded from the GPU training dataset."""
+        self.assertEqual(len(self.df_gpu), 102)
         comp = pd.read_csv(COMPONENTS_CSV)
         total_gpus = len(comp[comp["category"] == "gpu"])
         self.assertEqual(total_gpus, 168)
-        self.assertEqual(total_gpus - len(self.df_gpu), 72)
+        self.assertEqual(total_gpus - len(self.df_gpu), 66)
 
     def test_12_no_benchmark_target_leakage_into_features(self):
         """12. Confirms that predictive feature sets strictly exclude benchmark targets."""

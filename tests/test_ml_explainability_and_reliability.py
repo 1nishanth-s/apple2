@@ -80,7 +80,7 @@ class Phase14MLEvaluationAndExplainabilityTests(unittest.TestCase):
             alpha=0.1,
             n_splits=5,
         )
-        self.assertEqual(res["sample_count"], 96)
+        self.assertEqual(res["sample_count"], 102)
         self.assertEqual(res["group_count"], 38)
         self.assertGreater(res["ridge_cv"]["r2_mean"], 0.85)
         self.assertLess(res["ridge_cv"]["mae_mean"], res["dummy_cv"]["mae_mean"])

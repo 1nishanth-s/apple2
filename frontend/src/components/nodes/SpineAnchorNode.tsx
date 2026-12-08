@@ -5,10 +5,30 @@ export interface SpineAnchorData extends Record<string, unknown> {
   isHighlighted?: boolean;
   isLast?: boolean;
   targetNodeId?: string;
+  isWaypoint?: boolean;
 }
 
 export const SpineAnchorNode: React.FC<NodeProps> = ({ data }) => {
-  const { isHighlighted } = (data || {}) as SpineAnchorData;
+  const { isHighlighted, isWaypoint } = (data || {}) as SpineAnchorData;
+
+  if (isWaypoint) {
+    return (
+      <div className="w-[4px] h-[4px] bg-[#B34230] pointer-events-none">
+        <Handle
+          type="target"
+          position={Position.Top}
+          id="in-top"
+          className="!opacity-0 !w-[4px] !h-[4px] !min-w-0 !min-h-0 !border-0 !top-0"
+        />
+        <Handle
+          type="source"
+          position={Position.Bottom}
+          id="out-bottom"
+          className="!opacity-0 !w-[4px] !h-[4px] !min-w-0 !min-h-0 !border-0 !bottom-0"
+        />
+      </div>
+    );
+  }
 
   return (
     <div

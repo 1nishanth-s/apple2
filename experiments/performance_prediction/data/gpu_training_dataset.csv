@@ -95,3 +95,9 @@ CAND_GPU_048,BM_GPU_093,AMD,Radeon RX 590 8GB,amd_polaris_p30,amd_polaris_590_8g
 CAND_GPU_046,BM_GPU_094,AMD,Radeon RX 570 8GB,amd_polaris_p20,amd_polaris_570_8gb,amd_polaris_p20,8,256,224.0,1168.0,1244.0,150.0,Polaris,AMD,GDDR5,3882.0
 CAND_GPU_041,BM_GPU_095,AMD,Radeon RX 470 4GB,amd_polaris_p10,amd_polaris_470_4gb,amd_polaris_p10,4,256,211.0,926.0,1206.0,120.0,Polaris,AMD,GDDR5,3549.0
 CAND_GPU_131,BM_GPU_096,AMD,Radeon RX 560 2GB,amd_polaris_p21,amd_polaris_560_2gb,amd_polaris_p21,2,128,112.0,1175.0,1275.0,75.0,Polaris,AMD,GDDR5,2004.0
+CAND_GPU_079,BM_GPU_097,ASUS,ROG Strix GeForce RTX 4090 OC Edition 24GB,nvidia_ada_ad102,nvidia_ada_4090_24gb,nvidia_ada_ad102,24,384,1008.0,2235.0,2610.0,500.0,Ada Lovelace,NVIDIA,GDDR6X,36742.0
+CAND_GPU_080,BM_GPU_098,ASUS,TUF Gaming GeForce RTX 4090 OG OC 24GB,nvidia_ada_ad102,nvidia_ada_4090_24gb,nvidia_ada_ad102,24,384,1008.0,2235.0,2565.0,450.0,Ada Lovelace,NVIDIA,GDDR6X,36676.0
+CAND_GPU_088,BM_GPU_099,MSI,GeForce RTX 4090 GAMING X TRIO 24G,nvidia_ada_ad102,nvidia_ada_4090_24gb,nvidia_ada_ad102,24,384,1008.0,2235.0,2595.0,450.0,Ada Lovelace,NVIDIA,GDDR6X,36676.0
+CAND_GPU_095,BM_GPU_100,Gigabyte,GeForce RTX 4090 WINDFORCE V2 24G,nvidia_ada_ad102,nvidia_ada_4090_24gb,nvidia_ada_ad102,24,384,1008.0,2235.0,2520.0,450.0,Ada Lovelace,NVIDIA,GDDR6X,36676.0
+CAND_GPU_119,BM_GPU_101,Zotac,GAMING GeForce RTX 4090 Trinity 24GB,nvidia_ada_ad102,nvidia_ada_4090_24gb,nvidia_ada_ad102,24,384,1008.0,2235.0,2520.0,450.0,Ada Lovelace,NVIDIA,GDDR6X,36676.0
+CAND_GPU_122,BM_GPU_102,PNY,GeForce RTX 4090 24GB XLR8 Gaming VERTO EPIC-X RGB,nvidia_ada_ad102,nvidia_ada_4090_24gb,nvidia_ada_ad102,24,384,1008.0,2235.0,2520.0,450.0,Ada Lovelace,NVIDIA,GDDR6X,36676.0

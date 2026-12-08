@@ -30,10 +30,6 @@ CPU_MODEL_PATH = config.CURRENT_DIR / "models" / "best_cpu_pipeline.joblib"
 GPU_MODEL_PATH = config.CURRENT_DIR / "models" / "best_gpu_pipeline.joblib"
 CPU_METADATA_PATH = config.CURRENT_DIR / "models" / "cpu_model_metadata.json"
 GPU_METADATA_PATH = config.CURRENT_DIR / "models" / "gpu_model_metadata.json"
-CPU_RF_MODEL_PATH = config.CURRENT_DIR / "models" / "challenger_cpu_rf_pipeline.joblib"
-GPU_RF_MODEL_PATH = config.CURRENT_DIR / "models" / "challenger_gpu_rf_pipeline.joblib"
-CPU_RF_METADATA_PATH = config.CURRENT_DIR / "models" / "cpu_rf_model_metadata.json"
-GPU_RF_METADATA_PATH = config.CURRENT_DIR / "models" / "gpu_rf_model_metadata.json"
 
 # Canonical hardware specification path
 GPU_SPECIFICATIONS_CSV = config.GPU_SPECIFICATIONS_CSV
@@ -134,34 +130,6 @@ class PerformancePredictionService:
                 logger.warning("Failed to load GPU metadata: %s", exc)
                 self._gpu_metadata = {}
         return self._gpu_metadata or {}
-
-    def is_cpu_challenger_available(self) -> bool:
-        """Returns True if the experimental CPU Random Forest artifact exists."""
-        return CPU_RF_MODEL_PATH.is_file()
-
-    def is_gpu_challenger_available(self) -> bool:
-        """Returns True if the experimental GPU Random Forest artifact exists."""
-        return GPU_RF_MODEL_PATH.is_file()
-
-    def get_cpu_challenger_metadata(self) -> Dict[str, Any]:
-        """Loads experimental CPU Random Forest metadata."""
-        if CPU_RF_METADATA_PATH.is_file():
-            try:
-                with open(CPU_RF_METADATA_PATH, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception as exc:
-                logger.warning("Failed to load CPU challenger metadata: %s", exc)
-        return {}
-
-    def get_gpu_challenger_metadata(self) -> Dict[str, Any]:
-        """Loads experimental GPU Random Forest metadata."""
-        if GPU_RF_METADATA_PATH.is_file():
-            try:
-                with open(GPU_RF_METADATA_PATH, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception as exc:
-                logger.warning("Failed to load GPU challenger metadata: %s", exc)
-        return {}
 
     def get_reliability_profile(self, category: str) -> Dict[str, Any]:
         """Loads and caches reliability and training coverage profiles."""

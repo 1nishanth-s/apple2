@@ -46,7 +46,7 @@ class Phase28ReleaseReadinessTests(unittest.TestCase):
         self.assertEqual(summary["components_count"], 1072)
         self.assertEqual(summary["priced_components_count"], 1072)
         self.assertEqual(summary["prices_count"], 1131)
-        self.assertEqual(summary["benchmarks_count"], 235)
+        self.assertEqual(summary["benchmarks_count"], 241)
         for removed_key in (
             "browsable_components_count",
             "hidden_components_count",
@@ -107,7 +107,7 @@ class Phase28ReleaseReadinessTests(unittest.TestCase):
         self.assertEqual(set(gpu_specs["component_id"]) - cids, set())
         self.assertEqual(set(gpu_tr["component_id"]) - cids, set())
         self.assertEqual(len(cpu_tr), 208)
-        self.assertEqual(len(gpu_tr), 96)
+        self.assertEqual(len(gpu_tr), 102)
 
         self.assertFalse(comp["component_id"].duplicated().any())
         self.assertFalse(prices["price_id"].duplicated().any())
@@ -141,7 +141,7 @@ class Phase28ReleaseReadinessTests(unittest.TestCase):
         with open(ROOT / "experiments" / "performance_prediction" / "models" / "cpu_model_metadata.json") as f:
             self.assertEqual(json.load(f)["selected_algorithm"], "Ridge Regression (alpha=25.0)")
         with open(ROOT / "experiments" / "performance_prediction" / "models" / "gpu_model_metadata.json") as f:
-            self.assertEqual(json.load(f)["selected_algorithm"], "Ridge Regression (alpha=0.1)")
+            self.assertEqual(json.load(f)["selected_algorithm"], "Ridge Regression (alpha=1.0)")
 
     def test_03_fresh_sqlite_auto_initialization(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

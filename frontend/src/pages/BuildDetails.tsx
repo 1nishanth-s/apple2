@@ -22,6 +22,7 @@ export const BuildDetails: React.FC = () => {
   // Exactly TWO inputs
   const [usage, setUsage] = useState<string>('Gaming');
   const [budget, setBudget] = useState<string>('75000');
+  const [includeExtraStorage, setIncludeExtraStorage] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -79,6 +80,7 @@ export const BuildDetails: React.FC = () => {
       const project = await api.recommendBuild({
         usage,
         budget: budgetNum,
+        include_extra_storage: includeExtraStorage,
       });
       navigate(`/workflow/${project.id}`);
     } catch (err: any) {
@@ -220,6 +222,25 @@ export const BuildDetails: React.FC = () => {
                 <AlertCircle size={13} /> Minimum viable budget for a complete PC with catalog components is ₹18,000.
               </p>
             )}
+
+            <div className="pt-3 border-t border-[#DECDB3]">
+              <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={includeExtraStorage}
+                  onChange={(e) => setIncludeExtraStorage(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-[#DECDB3] text-[#B34230] focus:ring-[#B34230]"
+                />
+                <div>
+                  <span className="text-xs font-semibold text-[#2B2923] block">
+                    Include extra storage if budget remains
+                  </span>
+                  <span className="text-[11px] text-[#635D50] leading-snug block mt-0.5">
+                    Note: If sufficient budget remains after selecting core components, an additional storage drive will be included automatically.
+                  </span>
+                </div>
+              </label>
+            </div>
           </div>
 
           {/* Submit Action */}

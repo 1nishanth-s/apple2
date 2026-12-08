@@ -36,14 +36,14 @@ const SPINE_CATEGORY_ORDER = [
 ];
 
 const EDGE_RELATIONSHIP_LABELS: Record<string, string> = {
-  ram: 'Memory Bus',
-  cpu: 'Compute Core',
-  motherboard: 'Socket & Chipset',
-  gpu: 'PCIe Graphics',
-  cooler: 'Thermal Cooling',
-  storage: 'NVMe / SATA',
-  psu: 'Power Rail',
-  case: 'Chassis Airflow',
+  ram: 'Memory (RAM)',
+  cpu: 'Processor (CPU)',
+  motherboard: 'Motherboard',
+  gpu: 'Graphics (GPU)',
+  cooler: 'CPU Cooler',
+  storage: 'Storage (SSD)',
+  psu: 'Power Supply',
+  case: 'PC Case',
 };
 
 const SPINE_X = 64;
@@ -173,13 +173,39 @@ function toVerticalSpineGraph(
 
     // Vertical terracotta spine segment (solid bold line, zero arrowheads)
     if (idx === 0 && rootNode) {
+      const topHubId = 'spine-top';
+      spineAnchors.push({
+        id: topHubId,
+        type: 'spineAnchor',
+        position: { x: SPINE_X, y: currentY - 24 },
+        data: {
+          isWaypoint: true,
+          targetNodeId: node.id,
+        },
+        draggable: false,
+        selectable: false,
+      });
+
       edges.push({
-        id: `edge-${rootNode.id}-${anchorId}`,
+        id: `edge-${rootNode.id}-${topHubId}`,
         source: rootNode.id,
         sourceHandle: 'source-bottom',
-        target: anchorId,
+        target: topHubId,
         targetHandle: 'in-top',
         type: 'smoothstep',
+        style: {
+          stroke: '#B34230',
+          strokeWidth: selectedBodyIdx >= 0 ? 5 : 4.4,
+        },
+      });
+
+      edges.push({
+        id: `edge-${topHubId}-${anchorId}`,
+        source: topHubId,
+        sourceHandle: 'out-bottom',
+        target: anchorId,
+        targetHandle: 'in-top',
+        type: 'straight',
         style: {
           stroke: '#B34230',
           strokeWidth: selectedBodyIdx >= 0 ? 5 : 4.4,

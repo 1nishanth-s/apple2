@@ -445,6 +445,7 @@ def generate_build_recommendation(
     budget_inr: int,
     catalog: Optional[CatalogService] = None,
     perf_service: Optional[Any] = None,
+    include_extra_storage: bool = False,
 ) -> Dict[str, Any]:
     """
     Executes staged bounded recommendation for a new PC build.
@@ -900,6 +901,26 @@ def generate_build_recommendation(
         if enriched["price"]:
             total_cost += enriched["price"]
 
+    if include_extra_storage and (budget_inr - total_cost) > 0:
+        avail_extra_budget = budget_inr - total_cost
+        primary_storage_id = str((selected.get("storage") or {}).get("component_id") or "")
+        storage_candidates = [
+            c
+            for c in _get_priced_catalog(catalog, "storage")
+            if str(c.get("component_id") or "") != primary_storage_id
+            and c.get("price") is not None
+            and 0 < int(c["price"]) <= avail_extra_budget
+        ]
+        if storage_candidates:
+            extra_item = max(storage_candidates, key=lambda c: int(c["price"]))
+            extra_enriched = _enrich_component_metadata(extra_item, catalog, perf_service)
+            extra_enriched["subtitle"] = "Extra Storage (Remaining Budget)"
+            enriched_components["storage_extra"] = extra_enriched
+            total_cost += int(extra_enriched["price"] or 0)
+            notes.append(
+                f"Included extra storage ({extra_enriched['name']}) using remaining budget."
+            )
+
     validation_result = validate_full_build(selected)
 
     workload_profile = resolve_workload_profile(usage_input)
@@ -919,6 +940,31 @@ def generate_build_recommendation(
         validation_result=validation_result,
         notes=notes,
     )
+
+    if "storage_extra" in enriched_components:
+        extra = enriched_components["storage_extra"]
+        extra_node = {
+            "id": "n-storage-extra",
+            "type": "workflowNode",
+            "position": {"x": 0, "y": 0},
+            "data": {
+                "kind": "component",
+                "category": "storage",
+                "label": extra["name"],
+                "subtitle": extra.get("subtitle", "Extra Storage"),
+                "status": "recommended",
+                "price": extra["price"],
+                "specs": extra.get("specs", {}),
+                "seller": extra.get("seller"),
+                "sourceUrl": extra.get("sourceUrl"),
+                "priceBasis": extra.get("priceBasis"),
+                "lifecycleStatus": extra.get("lifecycleStatus"),
+                "indianMarketStatus": extra.get("indianMarketStatus"),
+                "availability": extra.get("availability"),
+            },
+        }
+        final_idx = next((i for i, n in enumerate(nodes) if n.get("id") == "n-final"), len(nodes))
+        nodes.insert(final_idx, extra_node)
 
     remaining_budget = budget_inr - total_cost
     summary = {

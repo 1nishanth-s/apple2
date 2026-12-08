@@ -49,7 +49,7 @@ class ApiAndRecommenderTests(unittest.TestCase):
         data = response.json()
         self.assertEqual(data["components_count"], 1072)
         self.assertEqual(data["prices_count"], 1131)
-        self.assertEqual(data["benchmarks_count"], 235)
+        self.assertEqual(data["benchmarks_count"], 241)
         self.assertTrue(data["cpu_models_available"])
         self.assertTrue(data["gpu_models_available"])
 
@@ -189,7 +189,7 @@ class ApiAndRecommenderTests(unittest.TestCase):
         expected_hashes = {
             "components.csv": "271c817fcc63ae3dd777ed6b35f7acfa5f76f9a9b796a6cddd2fd28096f93615",
             "prices.csv": "fe5f148e4a3481ffec1eda4248db6e98140dcedef6f14fac85558c32ddb8b262",
-            "benchmarks.csv": "c6364c3d2e22c1f4e595b7e19f08d9b30e52cd0053568c0a10e2aad9d4967728",
+            "benchmarks.csv": "198b5384b55b91818f482c822d4ad6e6427f57d7dffd93885aa4db33c9183ce4",
         }
         for filename, expected_sha in expected_hashes.items():
             path = ROOT / "data" / filename

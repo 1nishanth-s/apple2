@@ -78,8 +78,8 @@ class Phase26UnifiedValidationTests(unittest.TestCase):
         self.assertEqual(self.cpu_meta["selected_algorithm"], "Ridge Regression (alpha=25.0)")
         self.assertEqual(self.cpu_meta["dataset"]["sample_count"], 208)
         self.assertEqual(self.cpu_meta["dataset"]["group_count"], 11)
-        self.assertEqual(self.gpu_meta["selected_algorithm"], "Ridge Regression (alpha=0.1)")
-        self.assertEqual(self.gpu_meta["dataset"]["sample_count"], 96)
+        self.assertEqual(self.gpu_meta["selected_algorithm"], "Ridge Regression (alpha=1.0)")
+        self.assertEqual(self.gpu_meta["dataset"]["sample_count"], 102)
         self.assertEqual(self.gpu_meta["dataset"]["group_count"], 38)
 
         # Service layer dynamically reports current models & training contexts
@@ -90,8 +90,8 @@ class Phase26UnifiedValidationTests(unittest.TestCase):
 
         self.assertEqual(cpu_pred["model_name"], "Ridge Regression (alpha=25.0)")
         self.assertIn("208 empirical observations", cpu_pred["training_context"])
-        self.assertEqual(gpu_pred["model_name"], "Ridge Regression (alpha=0.1)")
-        self.assertIn("96 empirical observations", gpu_pred["training_context"])
+        self.assertEqual(gpu_pred["model_name"], "Ridge Regression (alpha=1.0)")
+        self.assertIn("102 empirical observations", gpu_pred["training_context"])
 
     def test_02_leakage_safe_group_cv_and_unseen_category_revalidation(self):
         """Revalidates CPU & GPU models against DummyRegressor and unseen categorical values."""
@@ -215,11 +215,11 @@ class Phase26UnifiedValidationTests(unittest.TestCase):
 
     def test_05_empirical_benchmark_lookup_api_upgrade_replacement_and_exports(self):
         """Verifies normalized benchmarks.csv lookup, Upgrade delta recomputation, and CSV/PDF consistency."""
-        # Normalized operational + archived benchmarks.csv lookup recovers all 276 entries (235 + 41)
-        self.assertEqual(len(self.catalog.benchmarks_lookup), 235)
+        # Normalized operational + archived benchmarks.csv lookup recovers all 282 entries (241 + 41)
+        self.assertEqual(len(self.catalog.benchmarks_lookup), 241)
         self.assertEqual(
             len(self.catalog.benchmarks_lookup) + len(self.catalog.archived_benchmarks_lookup),
-            276,
+            282,
         )
 
         # Build Mode surfaces both empiricalBenchmark and updated ML prediction
@@ -230,12 +230,12 @@ class Phase26UnifiedValidationTests(unittest.TestCase):
         self.assertIsNotNone(comps["cpu"].get("empiricalBenchmark"))
         self.assertIsNotNone(comps["gpu"].get("empiricalBenchmark"))
         self.assertEqual(comps["cpu"]["mlPrediction"]["model"], "Ridge Regression (alpha=25.0)")
-        self.assertEqual(comps["gpu"]["mlPrediction"]["model"], "Ridge Regression (alpha=0.1)")
+        self.assertEqual(comps["gpu"]["mlPrediction"]["model"], "Ridge Regression (alpha=1.0)")
 
         # Build Exports preserve both empirical & ML predictions
         b_csv = generate_build_csv(b_proj)
         self.assertIn("Ridge Regression (alpha=25.0)", b_csv)
-        self.assertIn("Ridge Regression (alpha=0.1)", b_csv)
+        self.assertIn("Ridge Regression (alpha=1.0)", b_csv)
         self.assertIn(NORMALIZATION_VERSION, b_csv)
         b_pdf = generate_build_pdf(b_proj)
         self.assertTrue(b_pdf.startswith(b"%PDF-"))

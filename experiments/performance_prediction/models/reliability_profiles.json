@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-28T07:38:40.750329+00:00",
+  "generated_at_utc": "2026-12-08T04:14:24.557107+00:00",
   "cpu": {
     "sample_count": 208,
     "group_count": 11,
@@ -80,47 +80,47 @@
       }
     },
     "error_calibration": {
-      "oof_mae": 2780.9,
-      "oof_median_abs_error": 1379.9,
-      "oof_p80_abs_error": 4589.9,
-      "oof_p90_abs_error": 6758.5,
+      "oof_mae": 3086.7,
+      "oof_median_abs_error": 1883.9,
+      "oof_p80_abs_error": 4556.6,
+      "oof_p90_abs_error": 6589.9,
       "basis": "Empirically calibrated from GroupKFold out-of-fold validation residuals (not a probability)"
     },
     "influential_features": [
       {
         "feature": "cores",
         "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.5663,
-        "ridge_coef_signed": 2155.0
+        "oof_perm_r2_drop_mean": 0.2527,
+        "ridge_coef_signed": 5569.0
       },
       {
         "feature": "threads",
         "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.1477,
-        "ridge_coef_signed": 2185.1
+        "oof_perm_r2_drop_mean": 0.1739,
+        "ridge_coef_signed": 4988.8
       },
       {
         "feature": "boost_clock_ghz",
         "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.0644,
-        "ridge_coef_signed": 1812.7
+        "oof_perm_r2_drop_mean": 0.1418,
+        "ridge_coef_signed": 3522.1
       },
       {
         "feature": "tdp_w",
         "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.025,
-        "ridge_coef_signed": 2431.6
+        "oof_perm_r2_drop_mean": 0.0906,
+        "ridge_coef_signed": 3485.9
       },
       {
-        "feature": "ram_type",
-        "feature_type": "categorical (grouped)",
-        "oof_perm_r2_drop_mean": 0.0082,
-        "ridge_coef_signed": null
+        "feature": "base_clock_ghz",
+        "feature_type": "numeric",
+        "oof_perm_r2_drop_mean": 0.0131,
+        "ridge_coef_signed": -696.3
       }
     ]
   },
   "gpu": {
-    "sample_count": 96,
+    "sample_count": 102,
     "group_count": 38,
     "numeric_bounds": {
       "vram_gb": {
@@ -129,65 +129,65 @@
         "median": 12.0,
         "p95": 24.0,
         "max": 32.0,
-        "mean": 11.78125,
-        "std": 5.440981190538107,
+        "mean": 12.5,
+        "std": 6.016067594943618,
         "missing_count": 0
       },
       "memory_bus_width_bits": {
         "min": 64.0,
-        "p05": 120.0,
+        "p05": 128.0,
         "median": 192.0,
         "p95": 384.0,
         "max": 512.0,
-        "mean": 206.33333333333334,
-        "std": 85.2185631700742,
+        "mean": 216.7843137254902,
+        "std": 92.71276065962184,
         "missing_count": 0
       },
       "memory_bandwidth_gbps": {
         "min": 112.0,
-        "p05": 140.0,
-        "median": 432.0,
-        "p95": 960.0,
+        "p05": 145.20000000000002,
+        "median": 448.0,
+        "p95": 1008.0,
         "max": 1792.0,
-        "mean": 465.2677083333333,
-        "std": 265.7991915138754,
+        "mean": 497.19313725490196,
+        "std": 287.9607929376291,
         "missing_count": 0
       },
       "base_clock_mhz": {
         "min": 926.0,
-        "p05": 1173.25,
-        "median": 1800.0,
-        "p95": 2410.0,
+        "p05": 1179.75,
+        "median": 1830.0,
+        "p95": 2409.5,
         "max": 2670.0,
-        "mean": 1805.8645833333333,
-        "std": 410.4792223677272,
+        "mean": 1831.1078431372548,
+        "std": 410.8286700992275,
         "missing_count": 0
       },
       "boost_clock_mhz": {
         "min": 1178.0,
-        "p05": 1482.75,
-        "median": 2505.0,
-        "p95": 2795.0,
+        "p05": 1494.25,
+        "median": 2520.0,
+        "p95": 2788.4999999999995,
         "max": 3130.0,
-        "mean": 2304.53125,
-        "std": 456.8902656028377,
+        "mean": 2319.264705882353,
+        "std": 447.14489038724076,
         "missing_count": 0
       },
       "board_power_w": {
         "min": 53.0,
         "p05": 75.0,
-        "median": 207.5,
-        "p95": 372.5,
+        "median": 220.0,
+        "p95": 450.0,
         "max": 575.0,
-        "mean": 216.90625,
-        "std": 95.81386320141229,
+        "mean": 231.1078431372549,
+        "std": 109.15343972235905,
         "missing_count": 0
       }
     },
     "categorical_coverage": {
       "architecture": {
+        "Ada Lovelace": 23,
         "RDNA 3": 23,
-        "Ada Lovelace": 17,
         "Ampere": 13,
         "RDNA 2": 12,
         "Blackwell": 8,
@@ -201,54 +201,54 @@
         "RDNA 1": 1
       },
       "chipmaker": {
-        "NVIDIA": 45,
+        "NVIDIA": 51,
         "AMD": 45,
         "Intel": 6
       },
       "memory_type": {
         "GDDR6": 70,
-        "GDDR6X": 11,
+        "GDDR6X": 17,
         "GDDR5": 8,
         "GDDR7": 7
       }
     },
     "error_calibration": {
-      "oof_mae": 1848.0,
-      "oof_median_abs_error": 1531.2,
-      "oof_p80_abs_error": 2599.5,
-      "oof_p90_abs_error": 3687.5,
+      "oof_mae": 1871.4,
+      "oof_median_abs_error": 1638.7,
+      "oof_p80_abs_error": 2554.5,
+      "oof_p90_abs_error": 3451.6,
       "basis": "Empirically calibrated from GroupKFold out-of-fold validation residuals (not a probability)"
     },
     "influential_features": [
       {
         "feature": "memory_bandwidth_gbps",
         "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.5056,
-        "ridge_coef_signed": 4217.3
+        "oof_perm_r2_drop_mean": 0.4377,
+        "ridge_coef_signed": 4285.3
       },
       {
         "feature": "board_power_w",
         "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.5015,
-        "ridge_coef_signed": 4344.3
-      },
-      {
-        "feature": "architecture",
-        "feature_type": "categorical (grouped)",
-        "oof_perm_r2_drop_mean": 0.2743,
-        "ridge_coef_signed": null
-      },
-      {
-        "feature": "memory_bus_width_bits",
-        "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.1233,
-        "ridge_coef_signed": -1892.5
+        "oof_perm_r2_drop_mean": 0.2154,
+        "ridge_coef_signed": 3551.2
       },
       {
         "feature": "boost_clock_mhz",
         "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.0459,
-        "ridge_coef_signed": -1402.2
+        "oof_perm_r2_drop_mean": 0.0419,
+        "ridge_coef_signed": 934.3
+      },
+      {
+        "feature": "vram_gb",
+        "feature_type": "numeric",
+        "oof_perm_r2_drop_mean": 0.0383,
+        "ridge_coef_signed": 1206.5
+      },
+      {
+        "feature": "architecture",
+        "feature_type": "categorical (grouped)",
+        "oof_perm_r2_drop_mean": 0.0153,
+        "ridge_coef_signed": null
       }
     ]
   }
