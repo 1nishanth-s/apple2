@@ -245,7 +245,7 @@ class PerformancePredictionService:
             return None, f"Non-numeric CPU boost clock: {boost_raw}"
 
         # 4. Base Clock (GHz) — Optional/nullable, median imputed by model pipeline
-        base_raw = specs.get("base_clock_ghz")
+        base_raw = specs.get("base_clock_ghz") or specs.get("base_ghz")
         base_clock_ghz: Optional[float] = None
         if base_raw is not None and str(base_raw).strip() != "":
             try:

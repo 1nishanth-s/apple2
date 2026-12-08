@@ -89,7 +89,7 @@ def extract_cpu_record_features(
     except (TypeError, ValueError) as exc:
         raise ValueError(f"Invalid CPU boost clock value '{boost_raw}': {exc}") from exc
 
-    base_raw = specs.get("base_clock_ghz")
+    base_raw = specs.get("base_clock_ghz") or specs.get("base_ghz")
     base_clock_ghz: Optional[float] = None
     if base_raw is not None and str(base_raw).strip() != "":
         try:

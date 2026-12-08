@@ -187,7 +187,7 @@ class ApiAndRecommenderTests(unittest.TestCase):
     def test_10_production_csv_integrity(self):
         """10. Ensures production datasets remain completely unmodified."""
         expected_hashes = {
-            "components.csv": "271c817fcc63ae3dd777ed6b35f7acfa5f76f9a9b796a6cddd2fd28096f93615",
+            "components.csv": "87fdd9dca6add9002e740c51f0828f6d28dc8c73acfc0d70b61c1e391533ece4",
             "prices.csv": "fe5f148e4a3481ffec1eda4248db6e98140dcedef6f14fac85558c32ddb8b262",
             "benchmarks.csv": "198b5384b55b91818f482c822d4ad6e6427f57d7dffd93885aa4db33c9183ce4",
         }

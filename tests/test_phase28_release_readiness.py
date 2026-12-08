@@ -139,7 +139,7 @@ class Phase28ReleaseReadinessTests(unittest.TestCase):
             self.assertTrue((ROOT / rel).exists(), f"Missing required release file: {rel}")
 
         with open(ROOT / "experiments" / "performance_prediction" / "models" / "cpu_model_metadata.json") as f:
-            self.assertEqual(json.load(f)["selected_algorithm"], "Ridge Regression (alpha=25.0)")
+            self.assertEqual(json.load(f)["selected_algorithm"], "Gradient Boosting")
         with open(ROOT / "experiments" / "performance_prediction" / "models" / "gpu_model_metadata.json") as f:
             self.assertEqual(json.load(f)["selected_algorithm"], "Ridge Regression (alpha=1.0)")
 

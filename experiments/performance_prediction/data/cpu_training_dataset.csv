@@ -1,34 +1,34 @@
 component_id,benchmark_id,model,group_id,cores,threads,boost_clock_ghz,base_clock_ghz,tdp_w,brand,socket,ram_type,cinebench_r23_multi_core_score
-cpu-r5-9600x,BM_CPU_001,Ryzen 5 9600X,amd_am5,6,12,5.4,,65.0,AMD,AM5,DDR5,17689.0
-cpu-r7-9700x,BM_CPU_002,Ryzen 7 9700X,amd_am5,8,16,5.5,,65.0,AMD,AM5,DDR5,23127.0
-cpu-r7-9800x3d,BM_CPU_003,Ryzen 7 9800X3D,amd_am5,8,16,5.2,,120.0,AMD,AM5,DDR5,22986.0
-cpu-r9-9900x,BM_CPU_040,Ryzen 9 9900X,amd_am5,12,24,5.6,,120.0,AMD,AM5,DDR5,32960.0
-cpu-i5-14600k,BM_CPU_013,Core i5-14600K,intel_lga1700,14,20,5.3,,181.0,Intel,LGA1700,DDR5,24683.0
-cpu-cu7-265k,BM_CPU_048,Core Ultra 7 265K,intel_lga1851,20,20,5.5,,250.0,Intel,LGA1851,DDR5,35315.0
-amd-ryzen-9-9950x3d2-dual-edition,BM_CPU_056,Ryzen 9 9950X3D2 Dual Edition,amd_am5,16,32,5.6,,200.0,AMD,AM5,DDR5,43520.0
-amd-ryzen-9-9950x3d,BM_CPU_057,Ryzen 9 9950X3D,amd_am5,16,32,5.7,,170.0,AMD,AM5,DDR5,42850.0
-amd-ryzen-9-9950x,BM_CPU_041,Ryzen 9 9950X,amd_am5,16,32,5.7,,170.0,AMD,AM5,DDR5,42871.0
-amd-ryzen-9-9900x3d,BM_CPU_058,Ryzen 9 9900X3D,amd_am5,12,24,5.5,,120.0,AMD,AM5,DDR5,33240.0
-amd-ryzen-7-9850x3d,BM_CPU_059,Ryzen 7 9850X3D,amd_am5,8,16,5.6,,120.0,AMD,AM5,DDR5,24810.0
-cpu-intel-core-ultra-9-285k,BM_CPU_049,Core Ultra 9 285K,intel_lga1851,24,24,5.7,,250.0,Intel,LGA1851,DDR5,42620.0
-cpu-intel-core-ultra-7-265kf,BM_CPU_050,Core Ultra 7 265KF,intel_lga1851,20,20,5.5,,250.0,Intel,LGA1851,DDR5,35315.0
-cpu-intel-core-ultra-5-245kf,BM_CPU_014,Core Ultra 5 245KF,intel_lga1851,14,14,5.2,,159.0,Intel,LGA1851,DDR5,25188.0
-cpu-intel-core-ultra-5-225f,BM_CPU_060,Core Ultra 5 225F,intel_lga1851,10,10,4.9,,65.0,Intel,LGA1851,DDR5,17180.0
-cpu-intel-core-ultra-5-225,BM_CPU_061,Core Ultra 5 225,intel_lga1851,10,10,4.9,,65.0,Intel,LGA1851,DDR5,17350.0
-cpu-intel-core-i7-14700k,BM_CPU_015,Core i7-14700K,intel_lga1700,20,28,5.6,,253.0,Intel,LGA1700,DDR5,36245.0
-cpu-intel-core-i7-14700kf,BM_CPU_016,Core i7-14700KF,intel_lga1700,20,28,5.6,,253.0,Intel,LGA1700,DDR5,36245.0
-cpu-intel-core-i9-14900k,BM_CPU_051,Core i9-14900K,intel_lga1700,24,32,6.0,,253.0,Intel,LGA1700,DDR5,38712.0
-cpu-intel-core-i9-14900kf,BM_CPU_052,Core i9-14900KF,intel_lga1700,24,32,6.0,,253.0,Intel,LGA1700,DDR5,38712.0
-amd-ryzen-9-7950x3d,BM_CPU_042,Ryzen 9 7950X3D,amd_am5,16,32,5.7,,120.0,AMD,AM5,DDR5,38581.0
-amd-ryzen-9-7950x,BM_CPU_043,Ryzen 9 7950X,amd_am5,16,32,5.7,,170.0,AMD,AM5,DDR5,38640.0
-amd-ryzen-9-7900x,BM_CPU_044,Ryzen 9 7900X,amd_am5,12,24,5.6,,170.0,AMD,AM5,DDR5,29654.0
-amd-ryzen-9-7900,BM_CPU_045,Ryzen 9 7900,amd_am5,12,24,5.4,,65.0,AMD,AM5,DDR5,28905.0
-amd-ryzen-7-7800x3d,BM_CPU_004,Ryzen 7 7800X3D,amd_am5,8,16,5.0,,120.0,AMD,AM5,DDR5,17762.0
-amd-ryzen-7-7700x,BM_CPU_005,Ryzen 7 7700X,amd_am5,8,16,5.4,,105.0,AMD,AM5,DDR5,20399.0
-amd-ryzen-5-7600x,BM_CPU_006,Ryzen 5 7600X,amd_am5,6,12,5.3,,105.0,AMD,AM5,DDR5,15315.0
-amd-ryzen-5-7600,BM_CPU_017,Ryzen 5 7600,amd_am5,6,12,5.1,,65.0,AMD,AM5,DDR5,14540.0
-amd-ryzen-7-8700g,BM_CPU_018,Ryzen 7 8700G,amd_am5,8,16,5.1,,65.0,AMD,AM5,DDR5,18040.0
-amd-ryzen-5-8600g,BM_CPU_019,Ryzen 5 8600G,amd_am5,6,12,5.0,,65.0,AMD,AM5,DDR5,14067.0
+cpu-r5-9600x,BM_CPU_001,Ryzen 5 9600X,amd_am5,6,12,5.4,3.9,65.0,AMD,AM5,DDR5,17689.0
+cpu-r7-9700x,BM_CPU_002,Ryzen 7 9700X,amd_am5,8,16,5.5,3.8,65.0,AMD,AM5,DDR5,23127.0
+cpu-r7-9800x3d,BM_CPU_003,Ryzen 7 9800X3D,amd_am5,8,16,5.2,4.7,120.0,AMD,AM5,DDR5,22986.0
+cpu-r9-9900x,BM_CPU_040,Ryzen 9 9900X,amd_am5,12,24,5.6,4.4,120.0,AMD,AM5,DDR5,32960.0
+cpu-i5-14600k,BM_CPU_013,Core i5-14600K,intel_lga1700,14,20,5.3,3.5,181.0,Intel,LGA1700,DDR5,24683.0
+cpu-cu7-265k,BM_CPU_048,Core Ultra 7 265K,intel_lga1851,20,20,5.5,3.9,250.0,Intel,LGA1851,DDR5,35315.0
+amd-ryzen-9-9950x3d2-dual-edition,BM_CPU_056,Ryzen 9 9950X3D2 Dual Edition,amd_am5,16,32,5.6,4.3,200.0,AMD,AM5,DDR5,43520.0
+amd-ryzen-9-9950x3d,BM_CPU_057,Ryzen 9 9950X3D,amd_am5,16,32,5.7,4.3,170.0,AMD,AM5,DDR5,42850.0
+amd-ryzen-9-9950x,BM_CPU_041,Ryzen 9 9950X,amd_am5,16,32,5.7,4.3,170.0,AMD,AM5,DDR5,42871.0
+amd-ryzen-9-9900x3d,BM_CPU_058,Ryzen 9 9900X3D,amd_am5,12,24,5.5,4.4,120.0,AMD,AM5,DDR5,33240.0
+amd-ryzen-7-9850x3d,BM_CPU_059,Ryzen 7 9850X3D,amd_am5,8,16,5.6,4.7,120.0,AMD,AM5,DDR5,24810.0
+cpu-intel-core-ultra-9-285k,BM_CPU_049,Core Ultra 9 285K,intel_lga1851,24,24,5.7,3.7,250.0,Intel,LGA1851,DDR5,42620.0
+cpu-intel-core-ultra-7-265kf,BM_CPU_050,Core Ultra 7 265KF,intel_lga1851,20,20,5.5,3.9,250.0,Intel,LGA1851,DDR5,35315.0
+cpu-intel-core-ultra-5-245kf,BM_CPU_014,Core Ultra 5 245KF,intel_lga1851,14,14,5.2,4.2,159.0,Intel,LGA1851,DDR5,25188.0
+cpu-intel-core-ultra-5-225f,BM_CPU_060,Core Ultra 5 225F,intel_lga1851,10,10,4.9,3.3,65.0,Intel,LGA1851,DDR5,17180.0
+cpu-intel-core-ultra-5-225,BM_CPU_061,Core Ultra 5 225,intel_lga1851,10,10,4.9,3.3,65.0,Intel,LGA1851,DDR5,17350.0
+cpu-intel-core-i7-14700k,BM_CPU_015,Core i7-14700K,intel_lga1700,20,28,5.6,3.4,253.0,Intel,LGA1700,DDR5,36245.0
+cpu-intel-core-i7-14700kf,BM_CPU_016,Core i7-14700KF,intel_lga1700,20,28,5.6,3.4,253.0,Intel,LGA1700,DDR5,36245.0
+cpu-intel-core-i9-14900k,BM_CPU_051,Core i9-14900K,intel_lga1700,24,32,6.0,3.2,253.0,Intel,LGA1700,DDR5,38712.0
+cpu-intel-core-i9-14900kf,BM_CPU_052,Core i9-14900KF,intel_lga1700,24,32,6.0,3.2,253.0,Intel,LGA1700,DDR5,38712.0
+amd-ryzen-9-7950x3d,BM_CPU_042,Ryzen 9 7950X3D,amd_am5,16,32,5.7,4.2,120.0,AMD,AM5,DDR5,38581.0
+amd-ryzen-9-7950x,BM_CPU_043,Ryzen 9 7950X,amd_am5,16,32,5.7,4.5,170.0,AMD,AM5,DDR5,38640.0
+amd-ryzen-9-7900x,BM_CPU_044,Ryzen 9 7900X,amd_am5,12,24,5.6,4.7,170.0,AMD,AM5,DDR5,29654.0
+amd-ryzen-9-7900,BM_CPU_045,Ryzen 9 7900,amd_am5,12,24,5.4,3.7,65.0,AMD,AM5,DDR5,28905.0
+amd-ryzen-7-7800x3d,BM_CPU_004,Ryzen 7 7800X3D,amd_am5,8,16,5.0,4.2,120.0,AMD,AM5,DDR5,17762.0
+amd-ryzen-7-7700x,BM_CPU_005,Ryzen 7 7700X,amd_am5,8,16,5.4,4.5,105.0,AMD,AM5,DDR5,20399.0
+amd-ryzen-5-7600x,BM_CPU_006,Ryzen 5 7600X,amd_am5,6,12,5.3,4.7,105.0,AMD,AM5,DDR5,15315.0
+amd-ryzen-5-7600,BM_CPU_017,Ryzen 5 7600,amd_am5,6,12,5.1,3.8,65.0,AMD,AM5,DDR5,14540.0
+amd-ryzen-7-8700g,BM_CPU_018,Ryzen 7 8700G,amd_am5,8,16,5.1,4.2,65.0,AMD,AM5,DDR5,18040.0
+amd-ryzen-5-8600g,BM_CPU_019,Ryzen 5 8600G,amd_am5,6,12,5.0,4.3,65.0,AMD,AM5,DDR5,14067.0
 DS3_CPU_007,BM_CPU_007,Ryzen 5 5500,amd_am4,6,12,4.2,3.6,65.0,AMD,AM4,DDR4,10940.0
 DS3_CPU_009,BM_CPU_008,Ryzen 5 5600X,amd_am4,6,12,4.6,3.7,65.0,AMD,AM4,DDR4,10988.0
 DS3_CPU_010,BM_CPU_009,Ryzen 5 5600,amd_am4,6,12,4.4,3.5,65.0,AMD,AM4,DDR4,11077.0

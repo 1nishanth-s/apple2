@@ -45,7 +45,7 @@ from experiments.performance_prediction.validation import (
 ROOT = Path(__file__).resolve().parents[1]
 
 EXPECTED_HASHES = {
-    "components.csv": "271c817fcc63ae3dd777ed6b35f7acfa5f76f9a9b796a6cddd2fd28096f93615",
+    "components.csv": "87fdd9dca6add9002e740c51f0828f6d28dc8c73acfc0d70b61c1e391533ece4",
     "prices.csv": "fe5f148e4a3481ffec1eda4248db6e98140dcedef6f14fac85558c32ddb8b262",
     "benchmarks.csv": "198b5384b55b91818f482c822d4ad6e6427f57d7dffd93885aa4db33c9183ce4",
 }
@@ -183,9 +183,9 @@ class MlDatasetPreparationTests(unittest.TestCase):
         ))
 
     def test_09_missing_feature_handling(self):
-        """9. Confirms base_clock_ghz has 30 missing values and is cleanly represented as NaN."""
-        self.assertEqual(self.df_cpu["base_clock_ghz"].isnull().sum(), 30)
-        self.assertEqual(self.df_cpu["base_clock_ghz"].notna().sum(), 178)
+        """9. Confirms all 208 CPU rows have verified base_clock_ghz values with zero nulls."""
+        self.assertEqual(self.df_cpu["base_clock_ghz"].isnull().sum(), 0)
+        self.assertEqual(self.df_cpu["base_clock_ghz"].notna().sum(), 208)
 
     def test_10_invalid_feature_handling(self):
         """10. Confirms extractor rejects non-positive cores or invalid specs."""

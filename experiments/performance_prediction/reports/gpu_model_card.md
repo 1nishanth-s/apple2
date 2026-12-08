@@ -3,7 +3,7 @@
 - **Model ID:** `buildwise_gpu_perf_regressor_v1`
 - **Algorithm:** Ridge Regression (alpha=1.0)
 - **Target:** `timespy_graphics_score` (3DMark Time Spy Graphics Score, pts)
-- **Trained At (UTC):** `2026-12-08T04:14:11.771562+00:00`
+- **Trained At (UTC):** `2026-12-08T04:28:20.749552+00:00`
 - **Artifact:** `experiments/performance_prediction/models/best_gpu_pipeline.joblib` (SHA-256: `345ca9c263f58718d427c059e9f936accb42525f0e87faf0cb29500dfad2048c`)
 - **Dataset:** `gpu_training_dataset.csv` (102 observations, 38 physical silicon die groups, SHA-256: `855811d30ec0618929f7dbbafbf94afda61f4bfe5594b58ff7ca3e7633b42e9f`)
 - **Features (9):** `vram_gb`, `memory_bus_width_bits`, `memory_bandwidth_gbps`, `base_clock_mhz`, `boost_clock_mhz`, `board_power_w`, `architecture`, `chipmaker`, `memory_type`

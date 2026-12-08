@@ -75,7 +75,7 @@ class Phase26UnifiedValidationTests(unittest.TestCase):
         self.assertEqual(_sha256(GPU_MODEL_PATH), self.gpu_meta["artifacts"]["pipeline_sha256"])
         self.assertEqual(_sha256(config.GPU_TRAINING_CSV), self.gpu_meta["dataset"]["sha256"])
 
-        self.assertEqual(self.cpu_meta["selected_algorithm"], "Ridge Regression (alpha=25.0)")
+        self.assertEqual(self.cpu_meta["selected_algorithm"], "Gradient Boosting")
         self.assertEqual(self.cpu_meta["dataset"]["sample_count"], 208)
         self.assertEqual(self.cpu_meta["dataset"]["group_count"], 11)
         self.assertEqual(self.gpu_meta["selected_algorithm"], "Ridge Regression (alpha=1.0)")
@@ -88,7 +88,7 @@ class Phase26UnifiedValidationTests(unittest.TestCase):
         cpu_pred = self.perf.predict_cpu(cpu_row)
         gpu_pred = self.perf.predict_gpu(gpu_row)
 
-        self.assertEqual(cpu_pred["model_name"], "Ridge Regression (alpha=25.0)")
+        self.assertEqual(cpu_pred["model_name"], "Gradient Boosting")
         self.assertIn("208 empirical observations", cpu_pred["training_context"])
         self.assertEqual(gpu_pred["model_name"], "Ridge Regression (alpha=1.0)")
         self.assertIn("102 empirical observations", gpu_pred["training_context"])
@@ -188,7 +188,7 @@ class Phase26UnifiedValidationTests(unittest.TestCase):
                 cpu_unavail += 1
         self.assertEqual(len(cpu_rows), 139)
         self.assertEqual(cpu_ok + cpu_unavail, len(cpu_rows))
-        self.assertEqual(cpu_ok, 137)
+        self.assertEqual(cpu_ok, 139)
 
         gpu_ok = gpu_unavail = 0
         for _, r in gpu_rows.iterrows():
@@ -229,12 +229,12 @@ class Phase26UnifiedValidationTests(unittest.TestCase):
         comps = b_proj["recommendationSnapshot"]["components"]
         self.assertIsNotNone(comps["cpu"].get("empiricalBenchmark"))
         self.assertIsNotNone(comps["gpu"].get("empiricalBenchmark"))
-        self.assertEqual(comps["cpu"]["mlPrediction"]["model"], "Ridge Regression (alpha=25.0)")
+        self.assertEqual(comps["cpu"]["mlPrediction"]["model"], "Gradient Boosting")
         self.assertEqual(comps["gpu"]["mlPrediction"]["model"], "Ridge Regression (alpha=1.0)")
 
         # Build Exports preserve both empirical & ML predictions
         b_csv = generate_build_csv(b_proj)
-        self.assertIn("Ridge Regression (alpha=25.0)", b_csv)
+        self.assertIn("Gradient Boosting", b_csv)
         self.assertIn("Ridge Regression (alpha=1.0)", b_csv)
         self.assertIn(NORMALIZATION_VERSION, b_csv)
         b_pdf = generate_build_pdf(b_proj)

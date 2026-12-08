@@ -3,16 +3,29 @@
   "device_type": "CPU",
   "task": "CPU Empirical Benchmark Regression",
   "target_variable": "cinebench_r23_multi_core_score",
-  "selected_algorithm": "Ridge Regression (alpha=25.0)",
+  "selected_algorithm": "Gradient Boosting",
   "hyperparameters": {
-    "alpha": 25.0,
-    "copy_X": true,
-    "fit_intercept": true,
-    "max_iter": null,
-    "positive": false,
+    "alpha": 0.9,
+    "ccp_alpha": 0.0,
+    "criterion": "deprecated",
+    "init": null,
+    "learning_rate": 0.05,
+    "loss": "squared_error",
+    "max_depth": 3,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 100,
+    "n_iter_no_change": null,
     "random_state": 42,
-    "solver": "auto",
-    "tol": 0.0001
+    "subsample": 0.8,
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
   },
   "features": {
     "numeric_features": [
@@ -57,7 +70,7 @@
       "intel_lga1851",
       "intel_lga2066"
     ],
-    "sha256": "7fa05806bd6cd191cd3378cb156eede7266c464654bcda58f821e8e98eb5e0fd"
+    "sha256": "1f01321ebed52f0d0efaea68cda4a6994fd58455797f7186bd03c72a068964f6"
   },
   "validation_strategy": {
     "cross_validation": "GroupKFold",
@@ -68,12 +81,12 @@
   },
   "metrics": {
     "cv": {
-      "mae_mean": 3200.697678522519,
-      "mae_std": 1817.0423734805183,
-      "rmse_mean": 4372.56124927726,
-      "rmse_std": 2736.2510650535173,
-      "r2_mean": 0.9100076686158127,
-      "r2_std": 0.04430418988872451
+      "mae_mean": 3370.2212483607204,
+      "mae_std": 2978.696394022827,
+      "rmse_mean": 4662.250263016159,
+      "rmse_std": 4398.372909851067,
+      "r2_mean": 0.9042288970370637,
+      "r2_std": 0.08747562983822517
     },
     "holdout": {
       "train_samples": 143,
@@ -83,21 +96,21 @@
         "amd_swrx8",
         "intel_lga1851"
       ],
-      "mae": 1783.5856560878183,
-      "rmse": 2955.309869358192,
-      "r2": 0.953107025642013
+      "mae": 1876.8973959177479,
+      "rmse": 2847.6157625061587,
+      "r2": 0.9564623976392996
     }
   },
   "artifacts": {
     "pipeline_file": "best_cpu_pipeline.joblib",
-    "pipeline_sha256": "f4b51d3232d040e07ea1fe1bb9662cf1dd83ee83c4c107f4d0dbb8cbe2282102",
-    "file_size_bytes": 4602
+    "pipeline_sha256": "48be5fa829e70463a6f1517507b31ba274be27a0eab3e2a8ef4a6dc949d4a158",
+    "file_size_bytes": 146556
   },
   "environment": {
     "scikit_learn_version": "1.9.1",
     "joblib_version": "1.6.0",
     "pandas_version": "3.1.2",
     "numpy_version": "2.4.6",
-    "trained_at_utc": "2026-12-08T04:14:07.863888+00:00"
+    "trained_at_utc": "2026-12-08T04:28:16.899677+00:00"
   }
 }

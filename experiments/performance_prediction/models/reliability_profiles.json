@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T04:14:24.557107+00:00",
+  "generated_at_utc": "2026-12-08T04:28:34.951363+00:00",
   "cpu": {
     "sample_count": 208,
     "group_count": 11,
@@ -36,13 +36,13 @@
       },
       "base_clock_ghz": {
         "min": 2.1,
-        "p05": 2.485,
+        "p05": 2.5,
         "median": 3.5,
-        "p95": 4.1,
-        "max": 4.4,
-        "mean": 3.353932584269663,
-        "std": 0.5035593490625628,
-        "missing_count": 30
+        "p95": 4.3,
+        "max": 4.7,
+        "mean": 3.4499999999999997,
+        "std": 0.5520274445323423,
+        "missing_count": 0
       },
       "tdp_w": {
         "min": 46.0,
@@ -80,42 +80,42 @@
       }
     },
     "error_calibration": {
-      "oof_mae": 3086.7,
-      "oof_median_abs_error": 1883.9,
-      "oof_p80_abs_error": 4556.6,
-      "oof_p90_abs_error": 6589.9,
+      "oof_mae": 3451.4,
+      "oof_median_abs_error": 2091.1,
+      "oof_p80_abs_error": 6070.3,
+      "oof_p90_abs_error": 9044.7,
       "basis": "Empirically calibrated from GroupKFold out-of-fold validation residuals (not a probability)"
     },
     "influential_features": [
       {
         "feature": "cores",
         "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.2527,
-        "ridge_coef_signed": 5569.0
-      },
-      {
-        "feature": "threads",
-        "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.1739,
-        "ridge_coef_signed": 4988.8
+        "oof_perm_r2_drop_mean": 0.3592,
+        "ridge_coef_signed": 0.6
       },
       {
         "feature": "boost_clock_ghz",
         "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.1418,
-        "ridge_coef_signed": 3522.1
+        "oof_perm_r2_drop_mean": 0.1504,
+        "ridge_coef_signed": 0.1
       },
       {
         "feature": "tdp_w",
         "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.0906,
-        "ridge_coef_signed": 3485.9
+        "oof_perm_r2_drop_mean": 0.09,
+        "ridge_coef_signed": 0.1
+      },
+      {
+        "feature": "threads",
+        "feature_type": "numeric",
+        "oof_perm_r2_drop_mean": 0.0802,
+        "ridge_coef_signed": 0.1
       },
       {
         "feature": "base_clock_ghz",
         "feature_type": "numeric",
-        "oof_perm_r2_drop_mean": 0.0131,
-        "ridge_coef_signed": -696.3
+        "oof_perm_r2_drop_mean": 0.0183,
+        "ridge_coef_signed": 0.0
       }
     ]
   },
